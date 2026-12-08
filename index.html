@@ -1,0 +1,2251 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adel Gomaa | Senior Video Editor & Podcast Specialist</title>
+
+  <!-- Google Fonts: Cairo & Montserrat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              bg: '#060609',
+              card: '#0c0d14',
+              cardHover: '#131420',
+              border: 'rgba(244, 63, 94, 0.15)',
+              primary: '#e11d48',
+              accent: '#f43f5e',
+              glow: 'rgba(225, 29, 72, 0.35)',
+              muted: '#94a3b8'
+            }
+          },
+          fontFamily: {
+            cairo: ['Cairo', 'sans-serif'],
+            montserrat: ['Montserrat', 'sans-serif']
+          },
+          animation: {
+            'marquee-slow': 'marquee 35s linear infinite',
+            'pulse-glow': 'pulseGlow 2.5s ease-in-out infinite',
+            'float': 'float 4s ease-in-out infinite'
+          },
+          keyframes: {
+            marquee: {
+              '0%': { transform: 'translateX(0)' },
+              '100%': { transform: 'translateX(50%)' }
+            },
+            pulseGlow: {
+              '0%, 100%': { boxShadow: '0 0 20px rgba(225, 29, 72, 0.25)' },
+              '50%': { boxShadow: '0 0 45px rgba(225, 29, 72, 0.55)' }
+            },
+            float: {
+              '0%, 100%': { transform: 'translateY(0)' },
+              '50%': { transform: 'translateY(-8px)' }
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #060609;
+      color: #f1f5f9;
+      font-family: 'Cairo', sans-serif;
+      overflow-x: hidden;
+      user-select: text;
+    }
+    .neon-text-glow {
+      text-shadow: 0 0 20px rgba(244, 63, 94, 0.45);
+    }
+    .cinematic-card {
+      background: linear-gradient(180deg, rgba(16, 17, 26, 0.85) 0%, rgba(10, 10, 16, 0.95) 100%);
+      border: 1px solid rgba(244, 63, 94, 0.15);
+      backdrop-filter: blur(12px);
+      transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .cinematic-card:hover {
+      border-color: rgba(244, 63, 94, 0.45);
+      box-shadow: 0 10px 30px -10px rgba(225, 29, 72, 0.3);
+      transform: translateY(-4px);
+    }
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #060609;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e1e2d;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #e11d48;
+    }
+    .protected-media {
+      pointer-events: auto;
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+    .marquee-container:hover .marquee-track {
+      animation-play-state: paused;
+    }
+    /* Seamless CSS Marquee Animation */
+    @keyframes marqueeRTL {
+      0% {
+        transform: translate3d(0, 0, 0);
+      }
+      100% {
+        transform: translate3d(50%, 0, 0);
+      }
+    }
+    .seamless-marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeRTL 38s linear infinite;
+      will-change: transform;
+    }
+    .cinematic-site-overlay {
+      background: radial-gradient(circle at 50% 20%, rgba(225, 29, 72, 0.08) 0%, transparent 60%),
+                  radial-gradient(circle at 80% 80%, rgba(244, 63, 94, 0.05) 0%, transparent 50%),
+                  radial-gradient(circle at 20% 90%, rgba(147, 51, 234, 0.04) 0%, transparent 50%);
+    }
+    .vignette-layer {
+      box-shadow: inset 0 0 140px rgba(0, 0, 0, 0.85);
+    }
+  </style>
+</head>
+<body class="relative selection:bg-brand-primary selection:text-white bg-[#060609] text-[#f1f5f9]" oncontextmenu="return false;">
+
+  <!-- Full-Page Cinematic Vignette & Ambient Glow Overlays -->
+  <div class="fixed inset-0 pointer-events-none z-0 cinematic-site-overlay"></div>
+  <div class="fixed inset-0 pointer-events-none z-0 vignette-layer"></div>
+
+  <!-- Interactive Background Canvas -->
+  <canvas id="bgCanvas" class="fixed inset-0 pointer-events-none z-0 opacity-40"></canvas>
+
+  <!-- Background Gradients -->
+  <div class="fixed top-0 left-1/4 w-96 h-96 bg-brand-primary/10 rounded-full blur-[130px] pointer-events-none z-0"></div>
+  <div class="fixed bottom-0 right-1/4 w-96 h-96 bg-brand-accent/10 rounded-full blur-[130px] pointer-events-none z-0"></div>
+
+  <!-- Main Wrapper -->
+  <div class="relative z-10 flex flex-col min-h-screen">
+
+    <!-- ================= NAVBAR ================= -->
+    <header class="sticky top-0 z-50 backdrop-blur-xl bg-[#060609]/85 border-b border-brand-border/60 transition-all">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+        
+        <!-- Logo and Branding -->
+        <a href="#hero" class="flex items-center gap-3.5 group">
+          <div id="navLogoWrapper" class="relative w-12 h-12 rounded-2xl bg-gradient-to-tr from-brand-primary to-brand-accent p-0.5 shadow-lg shadow-brand-primary/20 group-hover:shadow-brand-primary/40 transition-all">
+            <div id="navLogoContent" class="w-full h-full bg-[#0a0a10] rounded-[14px] flex items-center justify-center overflow-hidden">
+              <span class="font-montserrat font-black text-xl text-transparent bg-clip-text bg-gradient-to-r from-brand-accent to-rose-400">AG</span>
+            </div>
+          </div>
+          <div>
+            <div class="font-montserrat font-extrabold text-lg tracking-wider text-white group-hover:text-brand-accent transition-colors flex items-center gap-1.5">
+              <span>ADEL GOMAA</span>
+            </div>
+            <p id="navSubtitle" class="text-xs text-gray-400 font-cairo">محرر فيديو وموشن جرافيكس وبودكاست</p>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-7 text-sm font-medium">
+          <a href="#hero" class="text-gray-300 hover:text-brand-accent transition-colors">الرئيسية</a>
+          <a href="#about" class="text-gray-300 hover:text-brand-accent transition-colors">من أنا</a>
+          <a href="#clients" class="text-gray-300 hover:text-brand-accent transition-colors">العملاء</a>
+          <a href="#projects" class="text-gray-300 hover:text-brand-accent transition-colors">المشاريع</a>
+          <a href="#courses" class="text-gray-300 hover:text-brand-accent transition-colors flex items-center gap-1.5">
+            <span>الكورسات</span>
+            <span id="navCoursesBadge" class="text-[10px] bg-brand-primary/20 text-brand-accent border border-brand-primary/40 px-1.5 py-0.5 rounded-full">قريباً!!</span>
+          </a>
+          <a href="#contact" class="text-gray-300 hover:text-brand-accent transition-colors">تواصل</a>
+        </nav>
+
+        <!-- Header Actions: Lang, Admin Button, CTA -->
+        <div class="flex items-center gap-3">
+          <!-- Admin Trigger -->
+          <button id="adminTriggerBtn" title="لوحة التحكم (Ctrl+Shift+A)" class="p-2.5 rounded-xl border border-brand-border bg-white/5 hover:bg-brand-primary/20 text-gray-300 hover:text-brand-accent transition-all text-sm">
+            <i class="fa-solid fa-sliders"></i>
+          </button>
+
+          <!-- Language Switcher -->
+          <button id="langToggleBtn" class="px-3 py-1.5 rounded-xl border border-brand-border bg-white/5 hover:bg-white/10 text-xs font-montserrat text-gray-300 transition-all flex items-center gap-1.5">
+            <i class="fa-solid fa-globe text-brand-accent"></i>
+            <span id="langLabel">English</span>
+          </button>
+
+          <!-- Start Project CTA -->
+          <a href="#contact" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-brand-primary to-brand-accent hover:from-rose-600 hover:to-brand-primary text-white text-sm font-bold shadow-lg shadow-brand-primary/25 hover:shadow-brand-primary/45 transition-all transform active:scale-95">
+            <i class="fa-brands fa-whatsapp text-base"></i>
+            <span>ابدأ مشروعك</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- ================= HERO SECTION ================= -->
+    <section id="hero" class="relative pt-12 pb-16 md:py-24 overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+
+          <!-- Left / Image Card -->
+          <div class="lg:col-span-5 order-2 lg:order-1 flex justify-center">
+            <div class="relative w-full max-w-sm sm:max-w-md cinematic-card p-3 sm:p-4 rounded-[2.5rem] shadow-2xl shadow-rose-950/40 border border-brand-border/80 group">
+              
+              <!-- Top Left Stats Badge -->
+              <div class="absolute top-6 left-6 z-20 flex flex-col items-center bg-black/80 backdrop-blur-md px-3.5 py-1.5 rounded-2xl border border-white/10 shadow-lg">
+                <span id="heroCardStatVal" class="font-montserrat font-black text-sm text-rose-400">50M+</span>
+                <span id="heroCardStatLabel" class="text-[9px] text-gray-300 font-medium">مشاهدات حقيقية</span>
+              </div>
+
+              <!-- Top Right Icon Badge -->
+              <a href="#projects" class="absolute top-6 right-6 z-20 w-9 h-9 rounded-2xl bg-brand-primary text-white flex items-center justify-center text-xs shadow-lg shadow-brand-primary/40 hover:scale-110 transition-transform">
+                <i class="fa-solid fa-angles-left"></i>
+              </a>
+
+              <!-- Main Image Wrapper -->
+              <div class="relative w-full aspect-[4/5] rounded-[2rem] overflow-hidden bg-brand-card">
+                <img id="heroPersonalPhoto" src="ph.png" alt="Adel Gomaa" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700">
+                <div class="absolute inset-0 bg-gradient-to-t from-[#060609] via-transparent to-transparent opacity-90"></div>
+                
+                <!-- Bottom Profile Strip -->
+                <div class="absolute bottom-4 left-4 right-4 bg-gradient-to-r from-rose-950/90 to-brand-primary/80 backdrop-blur-md p-3.5 rounded-2xl border border-rose-500/30 text-center shadow-lg">
+                  <div class="inline-block px-2.5 py-0.5 bg-black/60 rounded-full text-[10px] font-bold text-white mb-1 uppercase tracking-wider">PRO</div>
+                  <h3 id="heroCardName" class="text-lg sm:text-xl font-black text-white leading-tight">عادل جمعة</h3>
+                  <p id="heroCardTitle" class="text-[11px] text-rose-200 font-montserrat mt-0.5">Senior Video Editor & Podcast Specialist</p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Right / Text & CTA Column -->
+          <div class="lg:col-span-7 order-1 lg:order-2 text-right space-y-6">
+            
+            <!-- Live Status Pill -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-brand-border bg-white/[0.03] backdrop-blur-md">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 -mr-4.5"></span>
+              <span id="heroStatusText" class="text-xs md:text-sm font-semibold text-gray-300">متاح للتعاقد على المشاريع الجديدة • Freelance & Remote</span>
+            </div>
+
+            <!-- Big Title -->
+            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.25]">
+              <span class="block text-white mb-2">شريكك الإبداعي</span>
+              <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-accent via-rose-400 to-rose-200 neon-text-glow">
+                لصناعة محتوى بصري استثنائي
+              </span>
+            </h1>
+
+            <!-- Bio Text -->
+            <p id="heroBioText" class="text-gray-300 text-sm sm:text-base md:text-lg font-normal leading-relaxed max-w-2xl">
+              محرر فيديو وموشن جرافيكس وهندسة صوتية للبودكاست وصناع المحتوى، بخبرة تزيد عن 3 سنوات في صياغة محتوى سينمائي حقق أكثر من 50 مليون مشاهدة في الوطن العربي.
+            </p>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-wrap items-center gap-4 pt-4">
+              <a href="#projects" class="px-7 py-3.5 rounded-2xl bg-gradient-to-r from-brand-primary to-brand-accent hover:from-rose-600 hover:to-brand-primary text-white font-bold text-sm sm:text-base shadow-xl shadow-brand-primary/30 hover:shadow-brand-primary/50 transition-all flex items-center gap-2 group">
+                <i class="fa-solid fa-play text-xs group-hover:scale-110 transition-transform"></i>
+                <span>استعرض معرض الأعمال</span>
+              </a>
+              <a id="heroDirectContactBtn" href="https://wa.me/201285647293" target="_blank" class="px-6 py-3.5 rounded-2xl border border-brand-border bg-white/[0.04] hover:bg-white/[0.08] text-white font-semibold text-sm sm:text-base transition-all flex items-center gap-2">
+                <i class="fa-brands fa-whatsapp text-emerald-400 text-base"></i>
+                <span>تواصل مباشر</span>
+              </a>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= 2. INFINITE CLEAN REELS MARQUEE ================= -->
+    <section id="reels" class="py-6 relative overflow-hidden border-y border-brand-border/30 bg-[#060609]/60">
+      <div class="marquee-container relative w-full overflow-hidden select-none py-2">
+        <div id="reelsTrack" class="seamless-marquee-track flex gap-4 w-max">
+          <!-- Dynamic Clean Video Cards Injected Here -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 3. ABOUT ME ================= -->
+    <section id="about" class="py-24 relative bg-[#090a10]/50 border-b border-brand-border/40">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        
+        <!-- Category Tag -->
+        <div class="flex items-center justify-center gap-2 mb-4">
+          <span class="w-8 h-0.5 bg-brand-primary rounded-full"></span>
+          <span class="text-xs uppercase tracking-widest text-brand-accent font-bold">من أنا • الخبرة والمسيرة</span>
+          <span class="w-8 h-0.5 bg-brand-primary rounded-full"></span>
+        </div>
+
+        <!-- Title -->
+        <h2 id="aboutTitle" class="text-3xl sm:text-5xl font-black text-white leading-tight mb-8">
+          خبرة تتجاوز 3 سنوات من الشغف بصناعة الصورة وإتقان السرد البصري
+        </h2>
+
+        <!-- Description -->
+        <p id="aboutDescription" class="text-gray-300 text-base sm:text-lg leading-relaxed max-w-3xl mx-auto mb-12">
+          خبرة تزيد عن 3 سنوات في الإخراج والمونتاج السينمائي وهندسة الذكاء الاصطناعي، متنقلاً بين إدارة الإنتاج في استوديوهات وشركات العمل الميداني (On-site) والعمل عن بُعد (Remotely) للمشاريع الإقليمية، وصولاً لإدارة وتنفيذ مشاريع صناع المحتوى والبراندات كـ Freelancer مستقل بأعلى معايير الجودة والالتزام.
+        </p>
+
+        <!-- Stats Grid -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 max-w-4xl mx-auto">
+          
+          <div class="cinematic-card p-6 rounded-2xl flex flex-col items-center justify-center">
+            <span id="stat4Val" class="font-montserrat font-black text-3xl sm:text-4xl text-transparent bg-clip-text bg-gradient-to-r from-brand-accent to-rose-400 mb-1">50M+</span>
+            <span id="stat4Label" class="text-xs sm:text-sm text-gray-400 font-semibold">مشاهدات حقيقية</span>
+          </div>
+
+          <div class="cinematic-card p-6 rounded-2xl flex flex-col items-center justify-center">
+            <span id="stat3Val" class="font-montserrat font-black text-3xl sm:text-4xl text-transparent bg-clip-text bg-gradient-to-r from-brand-accent to-rose-400 mb-1">300+</span>
+            <span id="stat3Label" class="text-xs sm:text-sm text-gray-400 font-semibold">مشروع منجز</span>
+          </div>
+
+          <div class="cinematic-card p-6 rounded-2xl flex flex-col items-center justify-center">
+            <span id="stat2Val" class="font-montserrat font-black text-3xl sm:text-4xl text-transparent bg-clip-text bg-gradient-to-r from-brand-accent to-rose-400 mb-1">100%</span>
+            <span id="stat2Label" class="text-xs sm:text-sm text-gray-400 font-semibold">دقة والتزام</span>
+          </div>
+
+          <div class="cinematic-card p-6 rounded-2xl flex flex-col items-center justify-center">
+            <span id="stat1Val" class="font-montserrat font-black text-3xl sm:text-4xl text-transparent bg-clip-text bg-gradient-to-r from-brand-accent to-rose-400 mb-1">3+</span>
+            <span id="stat1Label" class="text-xs sm:text-sm text-gray-400 font-semibold">سنوات خبرة</span>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= 4. CLIENTS & FIGURES SECTION ================= -->
+    <section id="clients" class="py-24 relative overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        
+        <h2 id="clientsHeading" class="text-3xl sm:text-5xl font-black text-white mb-4">
+          شرفت بالعمل مع نخبة من القامات
+        </h2>
+        <p id="clientsSubheading" class="text-gray-400 text-sm sm:text-base max-w-3xl mx-auto mb-14">
+          فخور بثقة كبار الأطباء الجراحين، الدعاة المؤثرين، مهندسي الديكور، والأكاديميات في صياغة محتواهم البصري
+        </p>
+
+        <!-- Clients Grid -->
+        <div id="clientsGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 sm:gap-5">
+          <!-- Dynamically injected -->
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= 5. PORTFOLIO PROJECTS SECTION ================= -->
+    <section id="projects" class="py-20 relative bg-[#090a10]/60 border-t border-brand-border/40">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div>
+            <span class="text-xs uppercase tracking-widest text-brand-accent font-bold block mb-2">أعمال وإعلانات وبودكاست</span>
+            <h2 class="text-3xl sm:text-5xl font-black text-white">معرض الأعمال والمشاريع</h2>
+            <p class="text-xs sm:text-sm text-gray-400 mt-2">تصفح الأعمال بحسب التخصص: محتوى طبي، عقارات، محتوى ديني ودعوي، أو فيديوهات اليوتيوب والبودكاست.</p>
+          </div>
+
+          <!-- Main Category Filter Tabs -->
+          <div class="flex flex-wrap gap-2" id="projectCategoryTabs">
+            <button onclick="setMainFilter('all')" class="cat-filter-btn active px-4 py-2 rounded-xl text-xs font-bold bg-brand-primary text-white transition-all">الكل</button>
+            <button onclick="setMainFilter('reels_shorts')" class="cat-filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-white/5 text-gray-300 hover:bg-white/10 transition-all">ريلز وشورتس (9:16)</button>
+            <button onclick="setMainFilter('landscape')" class="cat-filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-white/5 text-gray-300 hover:bg-white/10 transition-all">فيديوهات طويلة (16:9)</button>
+            <button onclick="setMainFilter('podcast')" class="cat-filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-white/5 text-gray-300 hover:bg-white/10 transition-all">بودكاست (Podcasts)</button>
+            <button onclick="setMainFilter('motion')" class="cat-filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-white/5 text-gray-300 hover:bg-white/10 transition-all">موشن جرافيك</button>
+            <button onclick="setMainFilter('ai')" class="cat-filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-white/5 text-gray-300 hover:bg-white/10 transition-all">ذكاء اصطناعي</button>
+          </div>
+        </div>
+
+        <!-- Reels Sub-category Tags -->
+        <div id="subFilterWrapper" class="flex flex-wrap items-center gap-2 mb-10">
+          <span class="text-xs text-gray-500 font-semibold ml-2">تصنيف الريلز:</span>
+          <button onclick="setSubFilter('all')" class="sub-filter-btn active px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-rose-950/60 text-brand-accent border border-brand-primary/40 transition-all">كل الفئات</button>
+          <button onclick="setSubFilter('medical')" class="sub-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white/5 text-gray-400 hover:text-white transition-all">محتوى طبي</button>
+          <button onclick="setSubFilter('realestate')" class="sub-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white/5 text-gray-400 hover:text-white transition-all">محتوى عقاري</button>
+          <button onclick="setSubFilter('dawah')" class="sub-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white/5 text-gray-400 hover:text-white transition-all">محتوى دعوي</button>
+          <button onclick="setSubFilter('decor')" class="sub-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white/5 text-gray-400 hover:text-white transition-all">هندسة ديكور</button>
+        </div>
+
+        <!-- Projects Grid -->
+        <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Dynamically Injected Projects -->
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= 6. COURSES & ACADEMY ================= -->
+    <section id="courses" class="py-24 relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center max-w-3xl mx-auto mb-16">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-brand-primary/30 bg-brand-primary/10 mb-4">
+            <i class="fa-solid fa-graduation-cap text-brand-accent text-sm"></i>
+            <span id="coursesBadgeHeading" class="text-xs font-bold text-brand-accent">أكاديمية التعلم • مسارات المحترفين</span>
+          </div>
+          <h2 class="text-3xl sm:text-5xl font-black text-white mb-4">كورسات احتراف صناعة المحتوى والمونتاج</h2>
+          <p class="text-gray-400 text-sm sm:text-base">سلسلة دورات عملية تنقلك من الصفر للاحتراف الكامل في أدوات الذكاء الاصطناعي والمونتاج السريع.</p>
+        </div>
+
+        <!-- Courses Cards Grid -->
+        <div id="coursesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Dynamically Rendered Courses with Individual Status -->
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= 7. CONTACT & SEND PROJECT DETAILS ================= -->
+    <section id="contact" class="py-24 relative bg-[#090a10]/80 border-t border-brand-border/40">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          
+          <!-- Contact Info & Callout -->
+          <div class="lg:col-span-5 text-right space-y-6">
+            <span class="text-xs uppercase tracking-widest text-brand-accent font-bold">ابدأ الآن</span>
+            <h2 class="text-3xl sm:text-5xl font-black text-white leading-tight">جاهز لتحويل مشروعك القادم إلى تحفة بصرية؟</h2>
+            <p class="text-gray-400 text-base leading-relaxed">
+              سواء كنت تبحث عن مونتاج شهري مستمر لمحتواك وبودكاستك، أو فيديو إعلاني ضخم لشركتك، أنا هنا لتحويل رؤيتك إلى واقع يخطف العين.
+            </p>
+
+            <div class="pt-4 space-y-4">
+              <!-- WhatsApp Contact Box -->
+              <a id="contactDirectWhatsapp" href="https://wa.me/201285647293" target="_blank" class="flex items-center justify-between p-4 rounded-2xl bg-white/[0.03] border border-brand-border hover:border-brand-accent transition-all group">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-xl bg-emerald-500/10 flex items-center justify-center text-emerald-400 text-lg group-hover:scale-110 transition-transform">
+                    <i class="fa-brands fa-whatsapp"></i>
+                  </div>
+                  <div>
+                    <div class="text-xs text-gray-400">تواصل مباشر وسريع</div>
+                    <div id="contactPhoneDisplay" class="font-montserrat font-bold text-white text-sm dir-ltr">+20 128 564 7293</div>
+                  </div>
+                </div>
+                <i class="fa-solid fa-arrow-up-right-from-square text-gray-500 text-xs"></i>
+              </a>
+
+              <!-- Email Direct Box -->
+              <a id="contactDirectEmail" href="mailto:gomaaadel081@gmail.com" class="flex items-center justify-between p-4 rounded-2xl bg-white/[0.03] border border-brand-border hover:border-brand-accent transition-all group">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-xl bg-rose-500/10 flex items-center justify-center text-rose-400 text-lg group-hover:scale-110 transition-transform">
+                    <i class="fa-solid fa-envelope"></i>
+                  </div>
+                  <div>
+                    <div class="text-xs text-gray-400">البريد الإلكتروني للعمل</div>
+                    <div id="contactEmailDisplay" class="font-montserrat font-bold text-white text-sm">gomaaadel081@gmail.com</div>
+                  </div>
+                </div>
+                <i class="fa-solid fa-arrow-up-right-from-square text-gray-500 text-xs"></i>
+              </a>
+            </div>
+
+            <!-- Social Links -->
+            <div class="pt-2">
+              <span class="text-xs text-gray-400 block mb-3">تابع أعمالي وكواليس المشاريع على السوشيال ميديا:</span>
+              <div class="flex items-center gap-3">
+                <a id="socialTiktok" href="#" target="_blank" class="w-10 h-10 rounded-xl bg-white/5 border border-brand-border hover:border-brand-accent hover:text-brand-accent flex items-center justify-center text-gray-300 transition-all">
+                  <i class="fa-brands fa-tiktok"></i>
+                </a>
+                <a id="socialWhatsapp" href="https://wa.me/201285647293" target="_blank" class="w-10 h-10 rounded-xl bg-white/5 border border-brand-border hover:border-brand-accent hover:text-brand-accent flex items-center justify-center text-gray-300 transition-all">
+                  <i class="fa-brands fa-whatsapp"></i>
+                </a>
+                <a id="socialInstagram" href="https://www.instagram.com/adelgomaa__videoeditor" target="_blank" class="w-10 h-10 rounded-xl bg-white/5 border border-brand-border hover:border-brand-accent hover:text-brand-accent flex items-center justify-center text-gray-300 transition-all">
+                  <i class="fa-brands fa-instagram"></i>
+                </a>
+                <a id="socialFacebook" href="https://www.facebook.com/ana.dola.9659" target="_blank" class="w-10 h-10 rounded-xl bg-white/5 border border-brand-border hover:border-brand-accent hover:text-brand-accent flex items-center justify-center text-gray-300 transition-all">
+                  <i class="fa-brands fa-facebook-f"></i>
+                </a>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Project Details Form -->
+          <div class="lg:col-span-7">
+            <div class="cinematic-card p-6 sm:p-10 rounded-3xl relative overflow-hidden">
+              <div class="mb-6">
+                <h3 class="text-xl sm:text-2xl font-black text-white">أرسل تفاصيل مشروعك</h3>
+                <p class="text-xs sm:text-sm text-gray-400 mt-1">سأقوم بالرد عليك خلال ساعات لدراسة المشروع وتحديد التكلفة والوقت المناسب.</p>
+              </div>
+
+              <form id="projectForm" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <!-- Name -->
+                  <div>
+                    <label class="block text-xs font-semibold text-gray-300 mb-1.5">الاسم بالكامل *</label>
+                    <input type="text" id="clientName" required placeholder="مثال: د. أحمد علي" class="w-full px-4 py-3 rounded-xl bg-[#07070c] border border-brand-border focus:border-brand-accent focus:outline-none text-white text-sm transition-colors">
+                  </div>
+                  <!-- Phone / WhatsApp -->
+                  <div>
+                    <label class="block text-xs font-semibold text-gray-300 mb-1.5">رقم الهاتف / الواتساب *</label>
+                    <input type="tel" id="clientPhone" required placeholder="+20 1..." class="w-full px-4 py-3 rounded-xl bg-[#07070c] border border-brand-border focus:border-brand-accent focus:outline-none text-white text-sm transition-colors text-right dir-ltr">
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <!-- Email -->
+                  <div>
+                    <label class="block text-xs font-semibold text-gray-300 mb-1.5">البريد الإلكتروني</label>
+                    <input type="email" id="clientEmail" placeholder="email@domain.com" class="w-full px-4 py-3 rounded-xl bg-[#07070c] border border-brand-border focus:border-brand-accent focus:outline-none text-white text-sm transition-colors text-right dir-ltr">
+                  </div>
+                  <!-- Service Type -->
+                  <div>
+                    <label class="block text-xs font-semibold text-gray-300 mb-1.5">نوع الخدمة المطلوبة *</label>
+                    <select id="clientService" class="w-full px-4 py-3 rounded-xl bg-[#07070c] border border-brand-border focus:border-brand-accent focus:outline-none text-white text-sm transition-colors">
+                      <option value="ريلز وفيديوهات قصيرة (Reels / TikTok)">ريلز وفيديوهات قصيرة (Reels / TikTok)</option>
+                      <option value="إنتاج ومونتاج بودكاست كامل">إنتاج ومونتاج بودكاست كامل</option>
+                      <option value="إعلانات تجارية وترويجية للشركات">إعلانات تجارية وترويجية للشركات</option>
+                      <option value="موشن جرافيكس وهوية بصرية">موشن جرافيكس وهوية بصرية</option>
+                      <option value="الاستفسار عن الكورسات والتدريب">الاستفسار عن الكورسات والتدريب</option>
+                    </select>
+                  </div>
+                </div>
+
+                <!-- Project Description -->
+                <div>
+                  <label class="block text-xs font-semibold text-gray-300 mb-1.5">نبذة عن الفكرة أو المشروع *</label>
+                  <textarea id="clientNotes" rows="4" required placeholder="اكتب نبذة مختصرة عن عدد الفيديوهات، طبيعة الفكرة، والموعد المطلوب للتسليم..." class="w-full px-4 py-3 rounded-xl bg-[#07070c] border border-brand-border focus:border-brand-accent focus:outline-none text-white text-sm transition-colors resize-none"></textarea>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" id="submitProjectBtn" class="w-full py-4 rounded-xl bg-gradient-to-r from-brand-primary to-brand-accent hover:from-rose-600 hover:to-brand-primary text-white font-bold text-sm sm:text-base shadow-xl shadow-brand-primary/30 hover:shadow-brand-primary/50 transition-all flex items-center justify-center gap-2">
+                  <i class="fa-solid fa-paper-plane"></i>
+                  <span>إرسال تفاصيل المشروع</span>
+                </button>
+
+                <!-- Feedback Toast -->
+                <div id="formSuccessToast" class="hidden p-4 rounded-xl bg-emerald-950/80 border border-emerald-500/40 text-emerald-300 text-xs text-center">
+                  تم إرسال تفاصيل مشروعك بنجاح! سيتم مراجعتها والتواصل معك في أسرع وقت.
+                </div>
+              </form>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="py-12 border-t border-brand-border/40 bg-[#040406] text-center text-xs text-gray-500">
+      <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-2">
+          <div id="footerLogoContent" class="w-7 h-7 rounded-lg bg-brand-primary/20 flex items-center justify-center text-brand-accent font-montserrat font-bold text-xs overflow-hidden">
+            AG
+          </div>
+          <span class="text-gray-300 font-semibold">Adel Gomaa Portfolio © 2026</span>
+        </div>
+        <div>
+          جميع الحقوق محفوظة لصانع المحتوى والمونتير عادل جمعة
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- ================= COURSE DETAILS & WATCH MODAL ================= -->
+  <div id="courseModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/90 backdrop-blur-xl">
+    <div class="cinematic-card w-full max-w-4xl max-h-[92vh] rounded-3xl overflow-hidden flex flex-col border border-brand-primary/40 shadow-2xl shadow-rose-950/60">
+      
+      <!-- Modal Header -->
+      <div class="p-5 border-b border-brand-border flex items-center justify-between bg-black/40">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-brand-primary/20 text-brand-accent flex items-center justify-center text-lg">
+            <i class="fa-solid fa-play"></i>
+          </div>
+          <div>
+            <h3 id="modalCourseTitle" class="text-lg sm:text-xl font-bold text-white">عنوان الكورس</h3>
+            <span id="modalCourseLevel" class="text-xs text-brand-accent font-montserrat">Intermediate Level</span>
+          </div>
+        </div>
+        <button onclick="closeCourseModal()" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white flex items-center justify-center transition-colors">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-6 overflow-y-auto flex-1 space-y-6">
+        <div id="coursePlayerWrapper" class="relative mx-auto rounded-2xl overflow-hidden bg-black border border-brand-border/60 flex items-center justify-center aspect-video max-h-[420px]">
+          <div id="coursePlayerContent" class="w-full h-full flex items-center justify-center text-center p-6 text-gray-400">
+            اختر درساً للبدء في المشاهدة
+          </div>
+        </div>
+
+        <div>
+          <h4 class="text-sm font-bold text-white mb-2">عن هذا المسار التعليمي:</h4>
+          <p id="modalCourseDesc" class="text-xs sm:text-sm text-gray-300 leading-relaxed"></p>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <h4 class="text-sm font-bold text-white flex items-center gap-2">
+              <i class="fa-solid fa-list-check text-brand-accent"></i>
+              <span>قائمة الدروس والسيشنات المتاحة</span>
+            </h4>
+            <span id="modalLessonsCount" class="text-xs text-gray-400">0 دروس</span>
+          </div>
+
+          <div id="modalLessonsList" class="space-y-2">
+            <!-- Dynamic Lessons -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="p-4 border-t border-brand-border bg-black/40 flex items-center justify-between">
+        <span class="text-xs text-gray-400 flex items-center gap-1.5">
+          <i class="fa-solid fa-lock text-rose-500"></i>
+          <span>المحتوى محمي وخاص بطلاب الأكاديمية - يمنع التحميل أو إعادة النشر</span>
+        </span>
+        <button onclick="closeCourseModal()" class="px-5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition-all">
+          إغلاق
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ================= DYNAMIC VIDEO MODAL ================= -->
+  <div id="reelModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/90 backdrop-blur-xl">
+    <div id="reelModalBox" class="relative w-full max-w-sm rounded-3xl overflow-hidden bg-[#0c0d14] border border-brand-border/70 shadow-2xl flex flex-col transition-all">
+      <div class="p-3 border-b border-brand-border/50 flex items-center justify-between bg-black/40">
+        <span id="reelModalTitle" class="text-xs font-bold text-white truncate">معاينة ريلز سينمائي</span>
+        <button onclick="closeReelModal()" class="w-8 h-8 rounded-full bg-white/5 text-gray-400 hover:text-white flex items-center justify-center text-xs">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div id="reelModalContainer" class="aspect-[9/16] bg-black flex items-center justify-center overflow-hidden">
+        <!-- Injected Player -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= ADMIN AUTH MODAL ================= -->
+  <div id="adminAuthModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="cinematic-card w-full max-w-sm p-6 rounded-3xl border border-brand-border">
+      <div class="text-center mb-5">
+        <div class="w-12 h-12 rounded-2xl bg-brand-primary/20 text-brand-accent mx-auto flex items-center justify-center text-xl mb-3">
+          <i class="fa-solid fa-shield-halved"></i>
+        </div>
+        <h3 class="text-lg font-black text-white">لوحة تحكم الموقع المباشرة</h3>
+        <p class="text-xs text-gray-400 mt-1">أدخل رمز الدخول السري للبدء في التعديل</p>
+      </div>
+      <input type="password" id="adminPinInput" placeholder="أدخل الرمز..." class="w-full px-4 py-3 rounded-xl bg-[#060609] border border-brand-border text-center text-white text-lg tracking-widest focus:border-brand-accent focus:outline-none mb-4">
+      <div class="flex gap-2">
+        <button onclick="verifyAdminPin()" class="flex-1 py-3 rounded-xl bg-brand-primary hover:bg-rose-600 text-white font-bold text-xs transition-colors">دخول</button>
+        <button onclick="closeAdminAuthModal()" class="px-5 py-3 rounded-xl bg-white/5 hover:bg-white/10 text-gray-300 text-xs transition-colors">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full Admin Dashboard -->
+  <div id="adminPanelModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-2 sm:p-4 bg-black/90 backdrop-blur-2xl">
+    <div class="cinematic-card w-full max-w-5xl max-h-[95vh] rounded-3xl flex flex-col border border-brand-primary/30 shadow-2xl overflow-hidden">
+      
+      <!-- Panel Header -->
+      <div class="p-4 sm:p-6 border-b border-brand-border/60 flex items-center justify-between bg-black/40">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-2xl bg-brand-primary/20 text-brand-accent flex items-center justify-center text-lg">
+            <i class="fa-solid fa-sliders"></i>
+          </div>
+          <div>
+            <h2 class="text-lg sm:text-xl font-black text-white">لوحة التحرير والإدارة المباشرة</h2>
+            <p class="text-xs text-gray-400">تعديل كامل في نفس الصفحة لجميع الأقسام والصور والفيديوهات والمزامنة الحية للكل</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <div id="cloudStatusBadge" class="hidden sm:flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold border border-emerald-500/40 bg-emerald-950/60 text-emerald-400">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span>سحابي متصل 🟢</span>
+          </div>
+          <button onclick="closeAdminPanel()" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white flex items-center justify-center">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Admin Tabs Navigation -->
+      <div class="flex flex-wrap gap-2 p-3 sm:px-6 bg-black/20 border-b border-brand-border/40 text-xs font-semibold overflow-x-auto">
+        <button onclick="switchAdminTab('identity')" id="tabBtn-identity" class="admin-tab-btn active px-4 py-2 rounded-xl bg-brand-primary text-white">الهوية والصورة واللوجو</button>
+        <button onclick="switchAdminTab('about')" id="tabBtn-about" class="admin-tab-btn px-4 py-2 rounded-xl bg-white/5 text-gray-300 hover:bg-white/10">من أنا والإحصائيات</button>
+        <button onclick="switchAdminTab('clients')" id="tabBtn-clients" class="admin-tab-btn px-4 py-2 rounded-xl bg-white/5 text-gray-300 hover:bg-white/10">الشخصيات والعملاء</button>
+        <button onclick="switchAdminTab('projects')" id="tabBtn-projects" class="admin-tab-btn px-4 py-2 rounded-xl bg-white/5 text-gray-300 hover:bg-white/10">معرض المشاريع</button>
+        <button onclick="switchAdminTab('reels')" id="tabBtn-reels" class="admin-tab-btn px-4 py-2 rounded-xl bg-white/5 text-gray-300 hover:bg-white/10">شريط الريلز (9:16)</button>
+        <button onclick="switchAdminTab('courses')" id="tabBtn-courses" class="admin-tab-btn px-4 py-2 rounded-xl bg-white/5 text-gray-300 hover:bg-white/10">الكورسات والأكواد</button>
+        <button onclick="switchAdminTab('contact')" id="tabBtn-contact" class="admin-tab-btn px-4 py-2 rounded-xl bg-white/5 text-gray-300 hover:bg-white/10">بيانات التواصل</button>
+      </div>
+
+      <!-- Admin Tabs Content -->
+      <div class="p-6 overflow-y-auto flex-1 space-y-6">
+        
+        <!-- TAB 1: Identity & Logo & Image -->
+        <div id="tabContent-identity" class="admin-tab-pane space-y-6">
+          <div class="p-4 rounded-2xl bg-white/[0.02] border border-brand-border/60 space-y-4">
+            <h4 class="text-sm font-bold text-white flex items-center gap-2">
+              <i class="fa-solid fa-signature text-brand-accent"></i>
+              <span>تعديل اللوجو (Logo Settings)</span>
+            </h4>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
+              <div>
+                <label class="block text-xs text-gray-400 mb-1">رابط صورة اللوجو (أو رفع صورة):</label>
+                <input type="text" id="adminLogoUrlInput" placeholder="https://... رابط صورة اللوجو" class="w-full px-3 py-2 rounded-xl bg-[#060609] border border-brand-border text-xs text-white">
+                <div class="mt-2 flex items-center gap-2">
+                  <label class="cursor-pointer px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs text-gray-200">
+                    <i class="fa-solid fa-upload ml-1"></i> رفع صورة لوجو من جهازك
+                    <input type="file" accept="image/*" class="hidden" onchange="handleLogoUpload(this)">
+                  </label>
+                  <button type="button" onclick="resetDefaultLogo()" class="px-3 py-1.5 rounded-lg bg-rose-950/40 text-rose-300 text-xs border border-rose-800/40">استعادة اللوجو الأصلي (AG)</button>
+                </div>
+              </div>
+
+              <!-- Logo Preview -->
+              <div class="flex items-center gap-4 bg-[#060609] p-3 rounded-xl border border-brand-border/40">
+                <div id="adminLogoPreview" class="w-12 h-12 rounded-xl bg-brand-primary/20 flex items-center justify-center font-montserrat font-bold text-brand-accent overflow-hidden border border-brand-border">AG</div>
+                <span class="text-xs text-gray-400">معاينة شكل اللوجو في الموقع</span>
+              </div>
+            </div>
+
+            <!-- Hero Image & Personal Info -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-3 border-t border-brand-border/40">
+              <div>
+                <label class="block text-xs text-gray-400 mb-1">رابط صورتك الشخصية:</label>
+                <input type="text" id="adminHeroPhotoInput" class="w-full px-3 py-2 rounded-xl bg-[#060609] border border-brand-border text-xs text-white dir-ltr">
+                <div class="mt-2">
+                  <label class="cursor-pointer px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs text-gray-200">
+                    <i class="fa-solid fa-upload ml-1"></i> رفع صورة من جهازك
+                    <input type="file" accept="image/*" class="hidden" onchange="handleHeroPhotoUpload(this)">
+                  </label>
+                </div>
+              </div>
+              <div class="flex items-center gap-3">
+                <img id="adminHeroPhotoPreview" src="ph.png" alt="Hero Preview" class="w-16 h-16 rounded-2xl object-cover border border-brand-border">
+                <div>
+                  <div class="text-xs font-bold text-white">معاينة الصورة الشخصية</div>
+                  <div class="text-[11px] text-gray-400">ستظهر داخل بطاقة الهيرو PRO</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-3 border-t border-brand-border/40">
+              <div>
+                <label class="block text-xs text-gray-400 mb-1">الاسم المعروض:</label>
+                <input type="text" id="adminHeroNameInput" class="w-full px-3 py-2 rounded-xl bg-[#060609] border border-brand-border text-xs text-white">
+              </div>
+              <div>
+                <label class="block text-xs text-gray-400 mb-1">المسمى المهني والوظيفي:</label>
+                <input type="text" id="adminHeroTitleInput" class="w-full px-3 py-2 rounded-xl bg-[#060609] border border-brand-border text-xs text-white dir-ltr">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB: ABOUT ME & STATS -->
+        <div id="tabContent-about" class="admin-tab-pane hidden space-y-4">
+          <div class="p-4 rounded-2xl bg-white/[0.02] border border-brand-border/60 space-y-4">
+            <h4 class="text-sm font-bold text-white">تعديل نصوص قسم من أنا</h4>
+            <div>
+              <label class="block text-xs text-gray-400 mb-1">عنوان من أنا الرئيسي:</label>
+              <input type="text" id="adminAboutTitleInput" class="w-full px-3 py-2 rounded-xl bg-[#060609] border border-brand-border text-xs text-white">
+            </div>
+            <div>
+              <label class="block text-xs text-gray-400 mb-1">وصف من أنا التفصيلي:</label>
+              <textarea id="adminAboutDescInputFull" rows="4" class="w-full px-3 py-2 rounded-xl bg-[#060609] border border-brand-border text-xs text-white"></textarea>
+            </div>
+            
+            <h5 class="text-xs font-bold text-brand-accent mt-4">إحصائيات الإنجاز (4 أرقام):</h5>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+              <div>
+                <label class="block text-[11px] text-gray-400 mb-1">القيمة 1 (مثل 50M+):</label>
+                <input type="text" id="adminStat4Val" class="w-full px-2.5 py-1.5 rounded-lg bg-[#060609] border border-brand-border text-xs text-white">
+                <input type="text" id="adminStat4Label" class="w-full px-2.5 py-1.5 rounded-lg bg-[#060609] border border-brand-border text-[11px] text-gray-300 mt-1">
+              </div>
+              <div>
+                <label class="block text-[11px] text-gray-400 mb-1">القيمة 2 (مثل 300+):</label>
+                <input type="text" id="adminStat3Val" class="w-full px-2.5 py-1.5 rounded-lg bg-[#060609] border border-brand-border text-xs text-white">
+                <input type="text" id="adminStat3Label" class="w-full px-2.5 py-1.5 rounded-lg bg-[#060609] border border-brand-border text-[11px] text-gray-300 mt-1">
+              </div>
+              <div>
+                <label class="block text-[11px] text-gray-400 mb-1">القيمة 3 (مثل 100%):</label>
+                <input type="text" id="adminStat2Val" class="w-full px-2.5 py-1.5 rounded-lg bg-[#060609] border border-brand-border text-xs text-white">
+                <input type="text" id="adminStat2Label" class="w-full px-2.5 py-1.5 rounded-lg bg-[#060609] border border-brand-border text-[11px] text-gray-300 mt-1">
+              </div>
+              <div>
+                <label class="block text-[11px] text-gray-400 mb-1">القيمة 4 (مثل 3+):</label>
+                <input type="text" id="adminStat1Val" class="w-full px-2.5 py-1.5 rounded-lg bg-[#060609] border border-brand-border text-xs text-white">
+                <input type="text" id="adminStat1Label" class="w-full px-2.5 py-1.5 rounded-lg bg-[#060609] border border-brand-border text-[11px] text-gray-300 mt-1">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB: Clients & Figures Management -->
+        <div id="tabContent-clients" class="admin-tab-pane hidden space-y-5">
+          <div class="p-4 sm:p-5 rounded-2xl bg-white/[0.02] border border-brand-border/60 space-y-3">
+            <h4 class="text-xs sm:text-sm font-bold text-white flex items-center gap-2">
+              <i class="fa-solid fa-user-plus text-brand-accent"></i>
+              <span>إضافة شخصية أو عميل جديد</span>
+            </h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[11px] text-gray-400 mb-1">الاسم (مثال: د. أحمد):</label>
+                <input type="text" id="newClientName" placeholder="الاسم..." class="w-full px-3 py-2 rounded-xl bg-[#060609] border border-brand-border text-xs text-white">
+              </div>
+              <div>
+                <label class="block text-[11px] text-gray-400 mb-1">الصفة والتخصص (مثال: استشاري جراحة):</label>
+                <input type="text" id="newClientTitle" placeholder="الصفة..." class="w-full px-3 py-2 rounded-xl bg-[#060609] border border-brand-border text-xs text-white">
+              </div>
+            </div>
+
+            <div class="space-y-1.5 pt-1">
+              <label class="block text-[11px] text-gray-400">صورة الشخصية (رفع من الجهاز أو رابط):</label>
+              <div class="flex flex-wrap items-center gap-2">
+                <label class="cursor-pointer px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs text-gray-200">
+                  <i class="fa-solid fa-upload ml-1"></i> رفع صورة من جهازك
+                  <input type="file" accept="image/*" class="hidden" onchange="handleNewClientPhotoUpload(this)">
+                </label>
+                <input type="text" id="newClientImageUrl" placeholder="أو رابط الصورة https://..." class="flex-1 min-w-[200px] px-3 py-1.5 rounded-lg bg-[#060609] border border-brand-border text-xs text-white dir-ltr">
+              </div>
+            </div>
+
+            <button type="button" onclick="addNewClientItem()" class="w-full sm:w-auto px-5 py-2 rounded-xl bg-brand-primary hover:bg-rose-600 text-white font-bold text-xs transition-colors flex items-center justify-center gap-1.5">
+              <i class="fa-solid fa-plus"></i>
+              <span>إضافة للقائمة</span>
+            </button>
+          </div>
+
+          <div>
+            <h5 class="text-xs font-bold text-gray-400 mb-2">قائمة الشخصيات الحالية:</h5>
+            <div id="adminClientsList" class="space-y-2 max-h-72 overflow-y-auto pr-1"></div>
+          </div>
+        </div>
+
+        <!-- TAB 3: Courses & Lessons & Access Codes Management -->
+        <div id="tabContent-courses" class="admin-tab-pane hidden space-y-6">
+          <div class="p-4 rounded-2xl bg-brand-primary/10 border border-brand-primary/30 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h4 class="text-sm font-bold text-white flex items-center gap-2">
+                <i class="fa-solid fa-key text-brand-accent"></i>
+                <span>كود المرور الرئيسي الخاص بك (Master Passcode)</span>
+              </h4>
+              <p class="text-xs text-gray-400 mt-1">كودك السري: <code class="text-rose-400 font-mono font-bold bg-black/50 px-2 py-0.5 rounded">adhayo2027</code> (يفتح كل الكورسات من أي مكان فوراً وبلا حدود)</p>
+            </div>
+            <div class="text-xs text-emerald-400 font-bold bg-emerald-950/60 border border-emerald-500/40 px-3 py-1.5 rounded-xl">
+              <i class="fa-solid fa-shield-check ml-1"></i> الحماية وبصمة الجهاز مفعلة
+            </div>
+          </div>
+
+          <!-- Add Access Code for Student -->
+          <div class="p-5 rounded-2xl bg-[#090a10] border border-brand-border/70 space-y-3">
+            <h5 class="text-xs font-bold text-rose-500">توليد وإضافة كود تفعيل لطالب جديد:</h5>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label class="block text-[11px] text-gray-400 mb-1">كود التفعيل (أو توليد تلقائي):</label>
+                <div class="flex gap-1.5">
+                  <input type="text" id="newStudentCode" placeholder="مثال: CAP-9821" class="w-full px-2.5 py-1.5 rounded-lg bg-[#060609] border border-brand-border text-xs text-white uppercase font-mono">
+                  <button type="button" onclick="generateRandomCode()" class="px-2 py-1 bg-white/10 text-[11px] rounded hover:bg-white/20 text-gray-200">توليد</button>
+                </div>
+              </div>
+              <div>
+                <label class="block text-[11px] text-gray-400 mb-1">الكورس المخصص له:</label>
+                <select id="newStudentCourseId" class="w-full px-2.5 py-1.5 rounded-lg bg-[#060609] border border-brand-border text-xs text-white">
+                  <option value="ALL">جميع الكورسات (Full Access)</option>
+                  <option value="capcut-med">كورس كاب كات برو (متوسط)</option>
+                  <option value="capcut-pro">كورس كاب كات برو (احترافي)</option>
+                  <option value="ai-med">كورس الذكاء الاصطناعي (متوسط)</option>
+                  <option value="ai-pro">كورس الذكاء الاصطناعي (احترافي)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] text-gray-400 mb-1">اسم الطالب أو ملاحظة:</label>
+                <div class="flex gap-2">
+                  <input type="text" id="newStudentNote" placeholder="د. أحمد..." class="w-full px-2.5 py-1.5 rounded-lg bg-[#060609] border border-brand-border text-xs text-white">
+                  <button type="button" onclick="addStudentAccessCode()" class="px-4 py-1.5 rounded-lg bg-brand-primary text-white text-xs font-bold hover:bg-rose-600">إضافة</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Active Codes List -->
+            <div class="mt-3 pt-3 border-t border-brand-border/40">
+              <span class="text-[11px] font-bold text-gray-400 block mb-2">أكواد الطلاب النشطة:</span>
+              <div id="adminStudentCodesList" class="space-y-1.5 max-h-36 overflow-y-auto"></div>
+            </div>
+          </div>
+
+          <!-- Courses List Editor -->
+          <div id="adminCoursesList" class="space-y-6"></div>
+        </div>
+
+        <!-- TAB 4: Reels 9:16 -->
+        <div id="tabContent-reels" class="admin-tab-pane hidden space-y-4">
+          <div class="flex justify-between items-center mb-2">
+            <span class="text-xs text-gray-400">أضف أو عدل الريلز الطولية (9:16)</span>
+            <button onclick="addAdminReel()" class="px-3 py-1.5 rounded-lg bg-brand-primary hover:bg-rose-600 text-white text-xs font-bold">+ إضافة ريلز جديد</button>
+          </div>
+          <div id="adminReelsContainer" class="space-y-3"></div>
+        </div>
+
+        <!-- TAB 5: Projects -->
+        <div id="tabContent-projects" class="admin-tab-pane hidden space-y-4">
+          <div class="flex justify-between items-center mb-2">
+            <span class="text-xs text-gray-400">إدارة مشاريع البودكاست والإعلانات والموشن</span>
+            <button onclick="addAdminProject()" class="px-3 py-1.5 rounded-lg bg-brand-primary hover:bg-rose-600 text-white text-xs font-bold">+ إضافة مشروع جديد</button>
+          </div>
+          <div id="adminProjectsContainer" class="space-y-3"></div>
+        </div>
+
+        <!-- TAB 6: Contact Info -->
+        <div id="tabContent-contact" class="admin-tab-pane hidden space-y-4">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs text-gray-400 mb-1">رقم الواتساب الرسمي (بدون +):</label>
+              <input type="text" id="adminWhatsappInput" class="w-full px-3 py-2 rounded-xl bg-[#060609] border border-brand-border text-xs text-white dir-ltr">
+            </div>
+            <div>
+              <label class="block text-xs text-gray-400 mb-1">البريد الإلكتروني للعمل:</label>
+              <input type="email" id="adminEmailInput" class="w-full px-3 py-2 rounded-xl bg-[#060609] border border-brand-border text-xs text-white dir-ltr">
+            </div>
+            <div>
+              <label class="block text-xs text-gray-400 mb-1">رابط إنستغرام:</label>
+              <input type="text" id="adminInstagramInput" class="w-full px-3 py-2 rounded-xl bg-[#060609] border border-brand-border text-xs text-white dir-ltr">
+            </div>
+            <div>
+              <label class="block text-xs text-gray-400 mb-1">رابط فيسبوك:</label>
+              <input type="text" id="adminFacebookInput" class="w-full px-3 py-2 rounded-xl bg-[#060609] border border-brand-border text-xs text-white dir-ltr">
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Panel Footer with Direct Actions -->
+      <div class="p-4 sm:p-5 border-t border-brand-border/60 bg-black/60 flex flex-wrap items-center justify-between gap-3">
+        <button onclick="closeAdminPanel()" class="px-5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-gray-300 text-xs font-bold transition-all">
+          إغلاق
+        </button>
+
+        <div class="flex items-center gap-2">
+          <!-- Standalone Download Code Button -->
+          <button onclick="exportSingleFileCode()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition-all flex items-center gap-1.5 shadow-lg shadow-emerald-950/50">
+            <i class="fa-solid fa-download"></i>
+            <span>تصدير كود Vercel</span>
+          </button>
+
+          <!-- Cloud Real-time Save Button -->
+          <button id="cloudSaveBtn" onclick="saveAllSettingsToCloud()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-brand-primary to-rose-600 hover:from-rose-600 hover:to-brand-primary text-white text-xs font-black shadow-lg shadow-brand-primary/30 transition-all flex items-center gap-1.5">
+            <i class="fa-solid fa-floppy-disk"></i>
+            <span>تطبيق وحفظ التعديلات فوراً</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Edit Client Sub-modal -->
+  <div id="clientEditModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="cinematic-card w-full max-w-md p-6 rounded-3xl border border-brand-primary/40 space-y-4">
+      <h3 class="text-base font-bold text-white border-b border-brand-border pb-3">تعديل بيانات العميل / الشخصية</h3>
+      <input type="hidden" id="editClientIndex">
+      <div>
+        <label class="block text-xs text-gray-400 mb-1">الاسم:</label>
+        <input type="text" id="editClientName" class="w-full px-3 py-2 rounded-xl bg-[#060609] border border-brand-border text-xs text-white">
+      </div>
+      <div>
+        <label class="block text-xs text-gray-400 mb-1">الصفة والتخصص:</label>
+        <input type="text" id="editClientTitle" class="w-full px-3 py-2 rounded-xl bg-[#060609] border border-brand-border text-xs text-white">
+      </div>
+      <div>
+        <label class="block text-xs text-gray-400 mb-1">رفع صورة جديدة من جهازك:</label>
+        <input type="file" accept="image/*" onchange="handleEditClientPhotoUpload(this)" class="text-xs text-gray-400 file:mr-2 file:py-1 file:px-3 file:rounded-lg file:border-0 file:text-xs file:bg-white/10 file:text-white">
+      </div>
+      <div>
+        <label class="block text-xs text-gray-400 mb-1">أو رابط صورة خارجي:</label>
+        <input type="text" id="editClientImageUrl" class="w-full px-3 py-2 rounded-xl bg-[#060609] border border-brand-border text-xs text-white dir-ltr">
+      </div>
+      <div class="flex gap-2 pt-2">
+        <button onclick="saveClientEdit()" class="flex-1 py-2.5 rounded-xl bg-brand-primary text-white font-bold text-xs">تحديث البيانات</button>
+        <button onclick="closeClientEditModal()" class="px-5 py-2.5 rounded-xl bg-white/10 text-gray-300 text-xs">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Course Lock & Subscription Modal -->
+  <div id="courseLockModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/90 backdrop-blur-xl">
+    <div class="cinematic-card w-full max-w-md p-6 sm:p-8 rounded-3xl border border-brand-primary/50 text-center relative shadow-2xl">
+      <button onclick="closeCourseLockModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/5 text-gray-400 hover:text-white flex items-center justify-center text-xs">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="w-16 h-16 rounded-2xl bg-brand-primary/20 text-brand-accent mx-auto flex items-center justify-center text-2xl mb-4 border border-brand-primary/30 shadow-lg shadow-brand-primary/20">
+        <i class="fa-solid fa-lock"></i>
+      </div>
+
+      <h3 id="lockModalCourseTitle" class="text-lg sm:text-xl font-black text-white mb-2">كورس محمي وخاص بطلاب الأكاديمية</h3>
+      <p class="text-xs text-gray-400 mb-6">هذا المحتوى يتطلب كود تفعيل الطالب، أو الاشتراك المباشر للانضمام إلى الدورة ومشاهدة الدروس.</p>
+
+      <div class="bg-black/50 p-4 rounded-2xl border border-brand-border/60 mb-5">
+        <label class="block text-xs text-gray-300 font-semibold mb-2">لديك كود اشتراك؟ أدخله هنا:</label>
+        <div class="flex gap-2">
+          <input type="text" id="studentCodeInput" placeholder="أدخل كود التفعيل..." class="flex-1 px-3 py-2.5 rounded-xl bg-[#060609] border border-brand-border text-center text-white text-sm font-mono tracking-wider focus:border-brand-accent focus:outline-none uppercase">
+          <button onclick="validateStudentAccessCode()" class="px-5 py-2.5 rounded-xl bg-brand-primary hover:bg-rose-600 text-white font-bold text-xs transition-colors">تفعيل</button>
+        </div>
+        <p id="codeErrorMsg" class="hidden text-[11px] text-rose-400 mt-2 font-medium"></p>
+      </div>
+
+      <div class="space-y-3">
+        <span class="text-xs text-gray-400 block">لست مشتركاً بعد؟</span>
+        <a id="lockSubscribeWhatsappBtn" href="#" target="_blank" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-sm shadow-lg shadow-emerald-950/60 transition-all flex items-center justify-center gap-2">
+          <i class="fa-brands fa-whatsapp text-lg"></i>
+          <span>اشترك الآن وتواصل عبر واتساب</span>
+        </a>
+      </div>
+
+      <div class="mt-5 text-[10px] text-gray-500 flex items-center justify-center gap-1">
+        <i class="fa-solid fa-shield-halved text-rose-500"></i>
+        <span>يتم ربط الكود بجهاز المشترك لمنع تسريبه أو استخدامه في أجهزة أخرى</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= FIREBASE & APP LOGIC ================= -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // Official Firebase Config
+    const firebaseConfig = {
+      apiKey: "AIzaSyDoggPema7dxq093lXNA2MFURJkPyIVnxs",
+      authDomain: "adel-portfolio-80af4.firebaseapp.com",
+      projectId: "adel-portfolio-80af4",
+      storageBucket: "adel-portfolio-80af4.firebasestorage.app",
+      messagingSenderId: "740367354194",
+      appId: "1:740367354194:web:ca21752685cbc598ee928b"
+    };
+
+    let app, auth, db;
+    let isCloudConnected = false;
+
+    try {
+      app = initializeApp(firebaseConfig);
+      auth = getAuth(app);
+      db = getFirestore(app);
+      signInAnonymously(auth).then(() => {
+        isCloudConnected = true;
+        updateCloudStatusUI(true);
+        initCloudLiveSync();
+      }).catch(err => {
+        console.warn("Auth info:", err);
+        initCloudLiveSync();
+      });
+    } catch (e) {
+      console.error("Firebase init failed:", e);
+    }
+
+    function updateCloudStatusUI(connected) {
+      const b = document.getElementById('cloudStatusBadge');
+      if (!b) return;
+      if (connected) {
+        b.className = "hidden sm:flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold border border-emerald-500/40 bg-emerald-950/60 text-emerald-400";
+        b.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span><span>سحابي متصل 🟢</span>';
+      } else {
+        b.className = "hidden sm:flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold border border-rose-500/40 bg-rose-950/60 text-rose-400";
+        b.innerHTML = '<span class="w-2 h-2 rounded-full bg-rose-500"></span><span>تحقق من Rules في فايربيس 🔴</span>';
+      }
+    }
+
+    // Device Fingerprint
+    function getDeviceId() {
+      let devId = window.localStorage.getItem('ag_device_fingerprint');
+      if (!devId) {
+        devId = 'dev_' + Math.random().toString(36).substring(2, 10) + Date.now().toString(36);
+        window.localStorage.setItem('ag_device_fingerprint', devId);
+      }
+      return devId;
+    }
+    const currentDeviceId = getDeviceId();
+
+    // Default Site Configuration
+    window.siteData = {
+      logoUrl: "",
+      heroName: "عادل جمعة",
+      heroTitle: "Senior Video Editor & Podcast Specialist",
+      heroBio: "محرر فيديو وموشن جرافيكس وهندسة صوتية للبودكاست وصناع المحتوى، بخبرة تزيد عن 3 سنوات في صياغة محتوى سينمائي حقق أكثر من 50 مليون مشاهدة في الوطن العربي.",
+      heroPhoto: "ph.png",
+      aboutTitle: "خبرة تتجاوز 3 سنوات من الشغف بصناعة الصورة وإتقان السرد البصري",
+      aboutDesc: "خبرة تزيد عن 3 سنوات في الإخراج والمونتاج السينمائي وهندسة الذكاء الاصطناعي، متنقلاً بين إدارة الإنتاج في استوديوهات وشركات العمل الميداني (On-site) والعمل عن بُعد (Remotely) للمشاريع الإقليمية، وصولاً لإدارة وتنفيذ مشاريع صناع المحتوى والبراندات كـ Freelancer مستقل بأعلى معايير الجودة والالتزام.",
+      stat1Val: "3+", stat1Label: "سنوات خبرة",
+      stat2Val: "100%", stat2Label: "دقة والتزام",
+      stat3Val: "300+", stat3Label: "مشروع منجز",
+      stat4Val: "50M+", stat4Label: "مشاهدات حقيقية",
+      whatsapp: "201285647293",
+      email: "gomaaadel081@gmail.com",
+      instagram: "https://www.instagram.com/adelgomaa__videoeditor",
+      facebook: "https://www.facebook.com/ana.dola.9659",
+      tiktok: "https://tiktok.com",
+
+      clients: [
+        { name: "د. أحمد أبو طالب", title: "استشاري جراحة ومناظير", image: "https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=300&auto=format&fit=crop&q=80" },
+        { name: "د. وليد توفيق", title: "استشاري طب وجراحة", image: "https://images.unsplash.com/photo-1537368910025-700350fe46c7?w=300&auto=format&fit=crop&q=80" },
+        { name: "معالي محافظ القليوبية", title: "محافظة القليوبية الرسمية", image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&auto=format&fit=crop&q=80" },
+        { name: "د. رامي بدر", title: "طبيب أسنان وأخصائي تجميل", image: "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=300&auto=format&fit=crop&q=80" },
+        { name: "د. كريم نوح", title: "استشاري وأخصائي عيون", image: "https://images.unsplash.com/photo-1582750433449-648ed127bb54?w=300&auto=format&fit=crop&q=80" },
+        { name: "د. محمد عوض", title: "طبيب وأخصائي باطنة", image: "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=300&auto=format&fit=crop&q=80" },
+        { name: "د. صلاح البشير", title: "استشاري أول", image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=300&auto=format&fit=crop&q=80" },
+        { name: "مهندس أحمد دسوقي", title: "استشاري ديكور وتشطيبات", image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=300&auto=format&fit=crop&q=80" },
+        { name: "الداعية إسماعيل موسى", title: "داعية وباحث إسلامي", image: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=300&auto=format&fit=crop&q=80" },
+        { name: "الداعية إبراهيم إمام", title: "صانع محتوى دعوي", image: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=300&auto=format&fit=crop&q=80" },
+        { name: "الداعية أحمد محروس", title: "محاضر ومعد برامج", image: "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=300&auto=format&fit=crop&q=80" },
+        { name: "الداعية محمد فرج", title: "داعية إسلامي", image: "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=300&auto=format&fit=crop&q=80" },
+        { name: "الداعية نور شعلان", title: "صانع محتوى قيمي", image: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=300&auto=format&fit=crop&q=80" },
+        { name: "الداعية أسامة حباك", title: "خطيب ومحاضر", image: "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=300&auto=format&fit=crop&q=80" },
+        { name: "الداعية محمد أبو ريحانه", title: "صانع محتوى دعوي", image: "https://images.unsplash.com/photo-1501196354995-cbb51c65aaea?w=300&auto=format&fit=crop&q=80" },
+        { name: "الداعية د. شهيرة", title: "استشارية وداعية أسرية", image: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=300&auto=format&fit=crop&q=80" },
+        { name: "الداعية محمد جلال", title: "باحث ومعد برامج", image: "https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=300&auto=format&fit=crop&q=80" }
+      ],
+
+      reels: [
+        { id: 1, videoUrl: "https://youtube.com/shorts/Twm0jiDdD5A" },
+        { id: 2, videoUrl: "https://youtube.com/shorts/Twm0jiDdD5A" },
+        { id: 3, videoUrl: "https://youtube.com/shorts/Twm0jiDdD5A" },
+        { id: 4, videoUrl: "https://youtube.com/shorts/Twm0jiDdD5A" }
+      ],
+
+      projects: [
+        { id: 1, category: "reels_shorts", subCategory: "medical", title: "سلسلة ريلز طبية سينمائية", badge: "shorts", thumb: "", videoUrl: "https://youtube.com/shorts/Twm0jiDdD5A" },
+        { id: 2, category: "podcast", subCategory: "dawah", title: "بودكاست حوار القلوب | حلقة كاملة وهندسة صوتية", badge: "podcast", thumb: "", videoUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ" },
+        { id: 3, category: "reels_shorts", subCategory: "realestate", title: "فيديو ترويجي عقاري لمجمع سكني فخم", badge: "shorts", thumb: "", videoUrl: "https://youtube.com/shorts/Twm0jiDdD5A" },
+        { id: 4, category: "reels_shorts", subCategory: "dawah", title: "ريلز دعوي مؤثر: فن الرضا والسكينة", badge: "shorts", thumb: "", videoUrl: "https://youtube.com/shorts/Twm0jiDdD5A" },
+        { id: 5, category: "reels_shorts", subCategory: "decor", title: "تصميم وتشطيب شقة مودرن - م. أحمد دسوقي", badge: "shorts", thumb: "", videoUrl: "https://youtube.com/shorts/Twm0jiDdD5A" },
+        { id: 6, category: "motion", subCategory: "all", title: "موشن جرافيكس هوية رقمية", badge: "motion", thumb: "", videoUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ" }
+      ],
+
+      accessCodes: [
+        { code: "STUDENT100", courseId: "ALL", note: "طالب تجريبي", boundDeviceId: null }
+      ],
+
+      courses: [
+        {
+          id: "capcut-med",
+          title: "كورس كاب كات برو (مستوى متوسط)",
+          level: "Intermediate Level",
+          isAvailable: false,
+          desc: "إتقان سر العمل السريع، التقطيع الموسيقي الإيقاعي، المؤثرات الانتقالية الحركية، وصناعة ريلز خاطفة تتصدر التفاعل في السوشيال ميديا.",
+          lessons: [
+            { id: 1, title: "الدرس 1: أسرار التقطيع على بيتات الموسيقى", videoUrl: "https://youtube.com/shorts/Twm0jiDdD5A", aspect: "9:16" },
+            { id: 2, title: "الدرس 2: الانتقالات السلسة والزووم الحركي", videoUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ", aspect: "16:9" }
+          ]
+        },
+        {
+          id: "capcut-pro",
+          title: "كورس كاب كات برو (مستوى احترافي)",
+          level: "Professional Level",
+          isAvailable: false,
+          desc: "أسرار المونتاج المتقدم: دمج الـ Keyframing، عزل العناصر المعقد (Masking)، الميكساج الصوتي السينمائي، وأسرار خطف انتباه المشاهد في أول 3 ثوانٍ.",
+          lessons: [
+            { id: 1, title: "الدرس 1: الإتقان الكامل للـ Masking والعزل", videoUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ", aspect: "16:9" }
+          ]
+        },
+        {
+          id: "ai-med",
+          title: "كورس الذكاء الاصطناعي (مستوى متوسط)",
+          level: "Intermediate Level",
+          isAvailable: false,
+          desc: "مدخلك الشامل لإنتاج المحتوى بالذكاء الاصطناعي: كتابة البرومت الاحترافي، توليد الصور والمشاهد الواقعية، وصناعة مقاطع تسويقية كاملة في دقائق.",
+          lessons: [
+            { id: 1, title: "الدرس 1: هندسة الأوامر Prompt Engineering للصور", videoUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ", aspect: "16:9" }
+          ]
+        },
+        {
+          id: "ai-pro",
+          title: "كورس الذكاء الاصطناعي (مستوى احترافي)",
+          level: "Professional Level",
+          isAvailable: false,
+          desc: "دمج أدوات الـ AI المتطورة في سير العمل السينمائي: تحريك الشخصيات، تركيب الأصوات وتوليد الفيديو الديناميكي ثلاثي الأبعاد باحترافية الشركات العالمية.",
+          lessons: [
+            { id: 1, title: "الدرس 1: تحريك المشاهد والأبعاد السينمائية بالـ AI", videoUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ", aspect: "16:9" }
+          ]
+        }
+      ]
+    };
+
+    // Load Local Cache Instantly
+    try {
+      const local = window.localStorage.getItem('AG_PORTFOLIO_DATA');
+      if (local) {
+        window.siteData = { ...window.siteData, ...JSON.parse(local) };
+      }
+    } catch(e) {}
+
+    // Cloud Listener
+    function initCloudLiveSync() {
+      if (!db) return;
+      const docRef = doc(db, "portfolio_settings", "adel_main_config");
+      onSnapshot(docRef, (docSnap) => {
+        if (docSnap.exists()) {
+          const remoteData = docSnap.data();
+          window.siteData = { ...window.siteData, ...remoteData };
+          try {
+            window.localStorage.setItem('AG_PORTFOLIO_DATA', JSON.stringify(window.siteData));
+          } catch(e) {}
+          updateCloudStatusUI(true);
+          applySiteDataToUI();
+        }
+      }, (error) => {
+        console.warn("Firestore snapshot note:", error);
+        updateCloudStatusUI(false);
+      });
+    }
+
+    // Save All Settings
+    window.saveAllSettingsToCloud = async function() {
+      const saveBtn = document.getElementById('cloudSaveBtn');
+      const originalText = saveBtn.innerHTML;
+      saveBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> جاري الحفظ والمزامنة...`;
+
+      window.siteData.logoUrl = document.getElementById('adminLogoUrlInput').value.trim();
+      window.siteData.heroPhoto = document.getElementById('adminHeroPhotoInput').value.trim() || 'ph.png';
+      window.siteData.heroName = document.getElementById('adminHeroNameInput').value.trim();
+      window.siteData.heroTitle = document.getElementById('adminHeroTitleInput').value.trim();
+      window.siteData.aboutTitle = document.getElementById('adminAboutTitleInput').value.trim();
+      window.siteData.aboutDesc = document.getElementById('adminAboutDescInputFull').value.trim();
+      window.siteData.stat1Val = document.getElementById('adminStat1Val').value.trim();
+      window.siteData.stat1Label = document.getElementById('adminStat1Label').value.trim();
+      window.siteData.stat2Val = document.getElementById('adminStat2Val').value.trim();
+      window.siteData.stat2Label = document.getElementById('adminStat2Label').value.trim();
+      window.siteData.stat3Val = document.getElementById('adminStat3Val').value.trim();
+      window.siteData.stat3Label = document.getElementById('adminStat3Label').value.trim();
+      window.siteData.stat4Val = document.getElementById('adminStat4Val').value.trim();
+      window.siteData.stat4Label = document.getElementById('adminStat4Label').value.trim();
+      window.siteData.whatsapp = document.getElementById('adminWhatsappInput').value.trim();
+      window.siteData.email = document.getElementById('adminEmailInput').value.trim();
+      window.siteData.instagram = document.getElementById('adminInstagramInput').value.trim();
+      window.siteData.facebook = document.getElementById('adminFacebookInput').value.trim();
+
+      try {
+        window.localStorage.setItem('AG_PORTFOLIO_DATA', JSON.stringify(window.siteData));
+      } catch(e) {}
+
+      try {
+        if (db) {
+          const docRef = doc(db, "portfolio_settings", "adel_main_config");
+          await setDoc(docRef, window.siteData);
+          updateCloudStatusUI(true);
+          saveBtn.innerHTML = `<i class="fa-solid fa-check"></i> تم الرفع سحابياً للجميع بنجاح!`;
+        } else {
+          saveBtn.innerHTML = `<i class="fa-solid fa-check"></i> تم الحفظ في الصفحة`;
+        }
+        applySiteDataToUI();
+        setTimeout(() => { saveBtn.innerHTML = originalText; }, 2500);
+      } catch (err) {
+        console.error("Save error:", err);
+        updateCloudStatusUI(false);
+        applySiteDataToUI();
+        saveBtn.innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i> تم الحفظ على جهازك (تحقق من قواعد السيرفر)`;
+        setTimeout(() => { saveBtn.innerHTML = originalText; }, 3000);
+      }
+    };
+
+    // YouTube Helpers
+    window.extractYouTubeId = function(url) {
+      if (!url) return null;
+      const m = url.match(/(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?|shorts)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/);
+      return (m && m[1]) ? m[1] : null;
+    };
+
+    window.getAutoThumb = function(url, manualThumb) {
+      if (manualThumb && manualThumb.trim() !== "") return manualThumb;
+      const id = extractYouTubeId(url);
+      if (id) {
+        return `https://img.youtube.com/vi/${id}/hqdefault.jpg`;
+      }
+      return 'ph.png';
+    };
+
+    // Apply Site Data to UI
+    window.applySiteDataToUI = function() {
+      const data = window.siteData;
+
+      // Logo
+      const navLogoContent = document.getElementById('navLogoContent');
+      const footerLogoContent = document.getElementById('footerLogoContent');
+      if (data.logoUrl && data.logoUrl.trim() !== "") {
+        navLogoContent.innerHTML = `<img src="${data.logoUrl}" alt="Logo" class="w-full h-full object-cover">`;
+        footerLogoContent.innerHTML = `<img src="${data.logoUrl}" alt="Logo" class="w-full h-full object-cover">`;
+        document.getElementById('adminLogoPreview').innerHTML = `<img src="${data.logoUrl}" alt="Logo" class="w-full h-full object-cover">`;
+      } else {
+        navLogoContent.innerHTML = `<span class="font-montserrat font-black text-xl text-transparent bg-clip-text bg-gradient-to-r from-brand-accent to-rose-400">AG</span>`;
+        footerLogoContent.innerHTML = `AG`;
+        document.getElementById('adminLogoPreview').innerHTML = `AG`;
+      }
+
+      // Hero
+      const photo = data.heroPhoto || 'ph.png';
+      document.getElementById('heroPersonalPhoto').src = photo;
+      document.getElementById('adminHeroPhotoPreview').src = photo;
+      document.getElementById('heroCardName').textContent = data.heroName;
+      document.getElementById('heroCardTitle').textContent = data.heroTitle;
+      document.getElementById('heroDirectContactBtn').href = `https://wa.me/${data.whatsapp}`;
+
+      // About & Stats
+      document.getElementById('aboutTitle').textContent = data.aboutTitle;
+      document.getElementById('aboutDescription').textContent = data.aboutDesc;
+      document.getElementById('stat1Val').textContent = data.stat1Val;
+      document.getElementById('stat1Label').textContent = data.stat1Label;
+      document.getElementById('stat2Val').textContent = data.stat2Val;
+      document.getElementById('stat2Label').textContent = data.stat2Label;
+      document.getElementById('stat3Val').textContent = data.stat3Val;
+      document.getElementById('stat3Label').textContent = data.stat3Label;
+      document.getElementById('stat4Val').textContent = data.stat4Val;
+      document.getElementById('stat4Label').textContent = data.stat4Label;
+
+      // Contact
+      document.getElementById('contactPhoneDisplay').textContent = '+20 ' + data.whatsapp.replace(/^20/, '');
+      document.getElementById('contactDirectWhatsapp').href = `https://wa.me/${data.whatsapp}`;
+      document.getElementById('socialWhatsapp').href = `https://wa.me/${data.whatsapp}`;
+      document.getElementById('contactEmailDisplay').textContent = data.email;
+      document.getElementById('contactDirectEmail').href = `mailto:${data.email}`;
+      document.getElementById('socialInstagram').href = data.instagram;
+      document.getElementById('socialFacebook').href = data.facebook;
+
+      // Nav Course Badge
+      const anyCourseAvailable = data.courses.some(c => c.isAvailable);
+      const navBadge = document.getElementById('navCoursesBadge');
+      if (anyCourseAvailable) {
+        navBadge.textContent = 'متاح الآن';
+        navBadge.className = 'text-[10px] bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 px-1.5 py-0.5 rounded-full';
+      } else {
+        navBadge.textContent = 'قريباً!!';
+        navBadge.className = 'text-[10px] bg-brand-primary/20 text-brand-accent border border-brand-primary/40 px-1.5 py-0.5 rounded-full';
+      }
+
+      renderClientsGrid();
+      renderCleanReelsMarquee();
+      renderProjectsFiltered();
+      renderCoursesGrid();
+    };
+
+    // Render Clients
+    function renderClientsGrid() {
+      const container = document.getElementById('clientsGrid');
+      if (!container) return;
+      container.innerHTML = '';
+      window.siteData.clients.forEach(c => {
+        const card = document.createElement('div');
+        card.className = "cinematic-card p-4 rounded-2xl flex flex-col items-center text-center group cursor-pointer transition-all hover:border-brand-primary";
+        card.innerHTML = `
+          <div class="relative w-16 h-16 sm:w-20 sm:h-20 rounded-full p-1 bg-gradient-to-tr from-rose-500/30 to-brand-primary/60 mb-3 group-hover:scale-105 transition-transform overflow-hidden">
+            <img src="${c.image}" alt="${c.name}" class="w-full h-full object-cover rounded-full grayscale group-hover:grayscale-0 transition-all duration-300" onerror="this.src='ph.png'">
+          </div>
+          <h4 class="text-xs sm:text-sm font-bold text-white group-hover:text-brand-accent transition-colors mb-1 truncate w-full">${c.name}</h4>
+          <p class="text-[10px] sm:text-[11px] text-gray-400 truncate w-full">${c.title}</p>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    // Seamless Infinite Clean Reels Marquee
+    function renderCleanReelsMarquee() {
+      const track = document.getElementById('reelsTrack');
+      if (!track) return;
+      track.innerHTML = '';
+      
+      const reelsRaw = (window.siteData.reels && window.siteData.reels.length > 0) 
+        ? window.siteData.reels 
+        : [
+            { id: 1, videoUrl: "https://youtube.com/shorts/Twm0jiDdD5A" },
+            { id: 2, videoUrl: "https://youtube.com/shorts/Twm0jiDdD5A" },
+            { id: 3, videoUrl: "https://youtube.com/shorts/Twm0jiDdD5A" },
+            { id: 4, videoUrl: "https://youtube.com/shorts/Twm0jiDdD5A" }
+          ];
+
+      // Build a dense set of items so ultra-wide screens are completely filled
+      let baseSet = [];
+      while (baseSet.length < 12) {
+        baseSet = baseSet.concat(reelsRaw);
+      }
+
+      // Duplicate exactly for 100% seamless infinite looping
+      const seamlessReels = [...baseSet, ...baseSet];
+
+      seamlessReels.forEach((r) => {
+        const item = document.createElement('div');
+        item.className = "relative w-44 sm:w-56 aspect-[9/16] rounded-2xl overflow-hidden bg-brand-card border border-brand-border/60 hover:border-brand-accent group cursor-pointer transition-all duration-300 hover:scale-[1.03] flex-shrink-0";
+        
+        const thumbImg = getAutoThumb(r.videoUrl, "");
+        item.onclick = () => openReelModal({ title: 'معاينة ريلز سينمائي', videoUrl: r.videoUrl });
+
+        item.innerHTML = `
+          <img src="${thumbImg}" alt="Reel Preview" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" onerror="this.src='ph.png'">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex items-center justify-center">
+            <div class="w-11 h-11 rounded-full bg-brand-primary/90 text-white flex items-center justify-center text-sm shadow-xl shadow-brand-primary/40 group-hover:scale-110 transition-transform">
+              <i class="fa-solid fa-play ml-0.5"></i>
+            </div>
+          </div>
+          <div class="absolute inset-0 bg-brand-primary/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+        `;
+        track.appendChild(item);
+      });
+    }
+
+    // Projects Filtering & Rendering
+    let currentMainFilter = 'all';
+    let currentSubFilter = 'all';
+
+    window.setMainFilter = function(cat) {
+      currentMainFilter = cat;
+      document.querySelectorAll('#projectCategoryTabs .cat-filter-btn').forEach(b => {
+        b.classList.remove('active', 'bg-brand-primary', 'text-white');
+        b.classList.add('bg-white/5', 'text-gray-300');
+      });
+      event.target.classList.add('active', 'bg-brand-primary', 'text-white');
+      event.target.classList.remove('bg-white/5', 'text-gray-300');
+      
+      const subWrap = document.getElementById('subFilterWrapper');
+      if (cat === 'all' || cat === 'reels_shorts') {
+        subWrap.classList.remove('hidden');
+      } else {
+        subWrap.classList.add('hidden');
+      }
+      renderProjectsFiltered();
+    };
+
+    window.setSubFilter = function(sub) {
+      currentSubFilter = sub;
+      document.querySelectorAll('#subFilterWrapper .sub-filter-btn').forEach(b => {
+        b.classList.remove('active', 'bg-rose-950/60', 'text-brand-accent', 'border-brand-primary/40');
+        b.classList.add('bg-white/5', 'text-gray-400');
+      });
+      event.target.classList.add('active', 'bg-rose-950/60', 'text-brand-accent', 'border-brand-primary/40');
+      event.target.classList.remove('bg-white/5', 'text-gray-400');
+      renderProjectsFiltered();
+    };
+
+    function renderProjectsFiltered() {
+      const container = document.getElementById('projectsGrid');
+      if (!container) return;
+      container.innerHTML = '';
+
+      let list = window.siteData.projects;
+      if (currentMainFilter !== 'all') {
+        list = list.filter(p => p.category === currentMainFilter);
+      }
+      if (currentSubFilter !== 'all' && (currentMainFilter === 'all' || currentMainFilter === 'reels_shorts')) {
+        list = list.filter(p => p.subCategory === currentSubFilter);
+      }
+
+      list.forEach(p => {
+        const isReel = p.category === 'reels_shorts';
+        const card = document.createElement('div');
+        card.className = "cinematic-card rounded-2xl overflow-hidden group flex flex-col cursor-pointer";
+        const thumbImg = getAutoThumb(p.videoUrl, p.thumb);
+
+        card.innerHTML = `
+          <div onclick="openReelModal({title: '${p.title}', videoUrl: '${p.videoUrl}'})" class="relative ${isReel ? 'aspect-[9/14]' : 'aspect-video'} overflow-hidden bg-black">
+            <img src="${thumbImg}" alt="${p.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='ph.png'">
+            <span class="absolute top-3 right-3 text-[10px] font-montserrat uppercase px-2.5 py-0.5 rounded-full bg-black/70 border border-white/10 text-white font-bold">${p.badge || 'video'}</span>
+            <div class="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors flex items-center justify-center">
+              <div class="w-12 h-12 rounded-full bg-brand-primary/90 text-white flex items-center justify-center text-sm shadow-xl group-hover:scale-110 transition-transform">
+                <i class="fa-solid fa-play ml-0.5"></i>
+              </div>
+            </div>
+          </div>
+          <div class="p-4 flex-1 flex flex-col justify-between">
+            <h4 class="text-xs sm:text-sm font-bold text-white leading-snug group-hover:text-brand-accent transition-colors">${p.title}</h4>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    // Responsive Video Modal (Aspect Ratio Aware)
+    window.openReelModal = function(item) {
+      document.getElementById('reelModalTitle').textContent = item.title || 'مشاهدة الفيديو';
+      const container = document.getElementById('reelModalContainer');
+      const box = document.getElementById('reelModalBox');
+      
+      const isShort = item.videoUrl.includes('shorts') || item.videoUrl.includes('tiktok') || (item.title && item.title.includes('ريلز'));
+      
+      if (isShort) {
+        box.className = "relative w-full max-w-sm rounded-3xl overflow-hidden bg-[#0c0d14] border border-brand-border/70 shadow-2xl flex flex-col transition-all";
+        container.className = "aspect-[9/16] bg-black flex items-center justify-center overflow-hidden";
+      } else {
+        box.className = "relative w-full max-w-3xl rounded-3xl overflow-hidden bg-[#0c0d14] border border-brand-border/70 shadow-2xl flex flex-col transition-all";
+        container.className = "aspect-video bg-black flex items-center justify-center overflow-hidden";
+      }
+
+      const ytId = extractYouTubeId(item.videoUrl);
+      if (ytId) {
+        container.innerHTML = `
+          <iframe 
+            src="https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1&rel=0&playsinline=1" 
+            class="w-full h-full border-0" 
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+            allowfullscreen>
+          </iframe>`;
+      } else {
+        container.innerHTML = `
+          <video src="${item.videoUrl}" controls autoplay playsinline class="w-full h-full object-contain protected-media"></video>`;
+      }
+      
+      document.getElementById('reelModal').classList.remove('hidden');
+    };
+
+    window.closeReelModal = function() {
+      document.getElementById('reelModal').classList.add('hidden');
+      document.getElementById('reelModalContainer').innerHTML = '';
+    };
+
+    // Render Courses
+    function renderCoursesGrid() {
+      const container = document.getElementById('coursesGrid');
+      if (!container) return;
+      container.innerHTML = '';
+
+      window.siteData.courses.forEach((c) => {
+        const card = document.createElement('div');
+        card.className = "cinematic-card p-6 rounded-3xl flex flex-col justify-between cursor-pointer group";
+        card.onclick = () => handleCourseClick(c);
+
+        const statusHtml = c.isAvailable 
+          ? `<span class="text-xs font-bold text-emerald-400 flex items-center gap-1"><i class="fa-solid fa-circle-play text-[10px]"></i> متاح للمشاهدة</span>`
+          : `<span class="text-xs font-bold text-rose-500 font-cairo">قريباً جداً</span>`;
+
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-[11px] font-bold font-montserrat px-3 py-1 rounded-full bg-brand-primary/10 text-brand-accent border border-brand-primary/20">${c.level}</span>
+              <span class="text-xs text-gray-500">${c.lessons ? c.lessons.length : 0} دروس</span>
+            </div>
+            <h3 class="text-lg sm:text-xl font-black text-white group-hover:text-brand-accent transition-colors mb-3 leading-snug">${c.title}</h3>
+            <p class="text-xs text-gray-400 leading-relaxed mb-6">${c.desc}</p>
+          </div>
+          <div class="pt-4 border-t border-brand-border/60 flex items-center justify-between">
+            <span class="text-xs text-gray-400">حلقات مسجلة</span>
+            ${statusHtml}
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    let activeRequestedCourse = null;
+
+    window.handleCourseClick = function(course) {
+      activeRequestedCourse = course;
+
+      if (!course.isAvailable) {
+        openCourseLockModal(course, false);
+        return;
+      }
+
+      const isMasterUnlocked = window.sessionStorage.getItem('ag_master_unlocked') === 'true';
+      const userAllowedCourses = JSON.parse(window.localStorage.getItem('ag_unlocked_courses') || '[]');
+
+      if (isMasterUnlocked || userAllowedCourses.includes('ALL') || userAllowedCourses.includes(course.id)) {
+        openCourseModal(course.id);
+      } else {
+        openCourseLockModal(course, true);
+      }
+    };
+
+    window.openCourseLockModal = function(course) {
+      document.getElementById('lockModalCourseTitle').textContent = course.title;
+      document.getElementById('studentCodeInput').value = '';
+      document.getElementById('codeErrorMsg').classList.add('hidden');
+
+      const msg = encodeURIComponent(`مرحباً أستاذ عادل، أود الاستفسار والاشتراك في "${course.title}" والحصول على كود المشاهدة.`);
+      document.getElementById('lockSubscribeWhatsappBtn').href = `https://wa.me/${window.siteData.whatsapp}?text=${msg}`;
+
+      document.getElementById('courseLockModal').classList.remove('hidden');
+    };
+
+    window.closeCourseLockModal = function() {
+      document.getElementById('courseLockModal').classList.add('hidden');
+    };
+
+    window.validateStudentAccessCode = async function() {
+      const codeInput = document.getElementById('studentCodeInput').value.trim().toUpperCase();
+      const errEl = document.getElementById('codeErrorMsg');
+
+      if (!codeInput) {
+        errEl.textContent = 'يرجى كتابة كود التفعيل أولاً';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      // Master Code
+      if (codeInput === 'ADHAYO2027') {
+        window.sessionStorage.setItem('ag_master_unlocked', 'true');
+        closeCourseLockModal();
+        if (activeRequestedCourse) {
+          openCourseModal(activeRequestedCourse.id);
+        }
+        return;
+      }
+
+      const studentCodeObj = (window.siteData.accessCodes || []).find(c => c.code.toUpperCase() === codeInput);
+
+      if (!studentCodeObj) {
+        errEl.textContent = 'عذراً، هذا الكود غير صالح أو لم يتم تفعيله بعد!';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      if (studentCodeObj.courseId !== 'ALL' && activeRequestedCourse && studentCodeObj.courseId !== activeRequestedCourse.id) {
+        errEl.textContent = 'هذا الكود غير مخصص لهذا الكورس!';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      if (studentCodeObj.boundDeviceId && studentCodeObj.boundDeviceId !== currentDeviceId) {
+        errEl.textContent = 'تنبيه أمان: هذا الكود مستخدم بالفعل ومقترن بجهاز آخر!';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      if (!studentCodeObj.boundDeviceId) {
+        studentCodeObj.boundDeviceId = currentDeviceId;
+        if (db) {
+          try {
+            const docRef = doc(db, "portfolio_settings", "adel_main_config");
+            await setDoc(docRef, { accessCodes: window.siteData.accessCodes }, { merge: true });
+          } catch (e) {}
+        }
+      }
+
+      let unlocked = JSON.parse(window.localStorage.getItem('ag_unlocked_courses') || '[]');
+      if (!unlocked.includes(studentCodeObj.courseId)) {
+        unlocked.push(studentCodeObj.courseId);
+        window.localStorage.setItem('ag_unlocked_courses', JSON.stringify(unlocked));
+      }
+
+      closeCourseLockModal();
+      if (activeRequestedCourse) {
+        openCourseModal(activeRequestedCourse.id);
+      }
+    };
+
+    window.openCourseModal = function(courseId) {
+      const course = window.siteData.courses.find(c => c.id === courseId);
+      if (!course) return;
+
+      document.getElementById('modalCourseTitle').textContent = course.title;
+      document.getElementById('modalCourseLevel').textContent = course.level;
+      document.getElementById('modalCourseDesc').textContent = course.desc;
+      
+      const lessonsList = document.getElementById('modalLessonsList');
+      lessonsList.innerHTML = '';
+
+      if (course.lessons && course.lessons.length > 0) {
+        document.getElementById('modalLessonsCount').textContent = `${course.lessons.length} دروس مسجلة`;
+        course.lessons.forEach((l, index) => {
+          const lessonBtn = document.createElement('div');
+          lessonBtn.className = "flex items-center justify-between p-3.5 rounded-xl bg-white/[0.03] hover:bg-white/[0.08] border border-brand-border/40 cursor-pointer transition-all";
+          lessonBtn.onclick = () => loadCourseLesson(l);
+          lessonBtn.innerHTML = `
+            <div class="flex items-center gap-3">
+              <div class="w-8 h-8 rounded-lg bg-brand-primary/20 text-brand-accent flex items-center justify-center text-xs font-bold">
+                ${index + 1}
+              </div>
+              <div>
+                <h5 class="text-xs sm:text-sm font-bold text-white">${l.title}</h5>
+                <span class="text-[10px] text-gray-400">المقاس: ${l.aspect || '16:9'}</span>
+              </div>
+            </div>
+            <i class="fa-solid fa-play text-xs text-brand-accent"></i>
+          `;
+          lessonsList.appendChild(lessonBtn);
+        });
+        loadCourseLesson(course.lessons[0]);
+      } else {
+        document.getElementById('modalLessonsCount').textContent = 'لا توجد دروس حالياً';
+        lessonsList.innerHTML = `<div class="p-4 text-center text-xs text-gray-400">سيتم رفع وتحديث دروس هذه الدورة قريباً.</div>`;
+        document.getElementById('coursePlayerContent').innerHTML = `<p class="text-xs text-gray-400">الدورة قيد التجهيز</p>`;
+      }
+
+      document.getElementById('courseModal').classList.remove('hidden');
+    };
+
+    window.closeCourseModal = function() {
+      document.getElementById('courseModal').classList.add('hidden');
+      document.getElementById('coursePlayerContent').innerHTML = '';
+    };
+
+    window.loadCourseLesson = function(lesson) {
+      const wrapper = document.getElementById('coursePlayerWrapper');
+      const content = document.getElementById('coursePlayerContent');
+
+      if (lesson.aspect === '9:16') {
+        wrapper.className = "relative mx-auto rounded-2xl overflow-hidden bg-black border border-brand-border/60 flex items-center justify-center aspect-[9/16] max-h-[500px]";
+      } else {
+        wrapper.className = "relative mx-auto rounded-2xl overflow-hidden bg-black border border-brand-border/60 flex items-center justify-center aspect-video max-h-[420px]";
+      }
+
+      const ytId = extractYouTubeId(lesson.videoUrl);
+      if (ytId) {
+        content.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1&modestbranding=1&rel=0" class="w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+      } else {
+        content.innerHTML = `
+          <video src="${lesson.videoUrl}" controls controlsList="nodownload noplaybackrate" oncontextmenu="return false;" autoplay class="w-full h-full object-contain protected-media"></video>
+        `;
+      }
+    };
+
+    // Admin Clients List
+    window.renderAdminClientsList = function() {
+      const container = document.getElementById('adminClientsList');
+      if (!container) return;
+      container.innerHTML = '';
+      (window.siteData.clients || []).forEach((c, index) => {
+        const row = document.createElement('div');
+        row.className = "flex items-center justify-between p-3 rounded-xl bg-black/40 border border-brand-border/40 text-xs";
+        row.innerHTML = `
+          <div class="flex items-center gap-3">
+            <img src="${c.image}" alt="${c.name}" class="w-10 h-10 rounded-full object-cover border border-brand-border" onerror="this.src='ph.png'">
+            <div>
+              <h5 class="font-bold text-white">${c.name}</h5>
+              <span class="text-[11px] text-gray-400">${c.title}</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="openClientEditModal(${index})" class="px-3 py-1.5 rounded-lg bg-rose-600/80 hover:bg-rose-600 text-white font-semibold">تعديل</button>
+            <button onclick="removeClient(${index})" class="p-1.5 text-rose-400 hover:text-rose-300"><i class="fa-solid fa-trash"></i></button>
+          </div>
+        `;
+        container.appendChild(row);
+      });
+    };
+
+    window.handleNewClientPhotoUpload = function(input) {
+      if (input.files && input.files[0]) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          document.getElementById('newClientImageUrl').value = e.target.result;
+        };
+        reader.readAsDataURL(input.files[0]);
+      }
+    };
+
+    window.addNewClientItem = function() {
+      const name = document.getElementById('newClientName').value.trim();
+      const title = document.getElementById('newClientTitle').value.trim();
+      let image = document.getElementById('newClientImageUrl').value.trim();
+      if (!image) {
+        image = "ph.png";
+      }
+      if (!name) return;
+
+      window.siteData.clients.unshift({ name, title, image });
+      document.getElementById('newClientName').value = '';
+      document.getElementById('newClientTitle').value = '';
+      document.getElementById('newClientImageUrl').value = '';
+      renderAdminClientsList();
+    };
+
+    window.removeClient = function(index) {
+      window.siteData.clients.splice(index, 1);
+      renderAdminClientsList();
+    };
+
+    window.openClientEditModal = function(index) {
+      const c = window.siteData.clients[index];
+      document.getElementById('editClientIndex').value = index;
+      document.getElementById('editClientName').value = c.name;
+      document.getElementById('editClientTitle').value = c.title;
+      document.getElementById('editClientImageUrl').value = c.image;
+      document.getElementById('clientEditModal').classList.remove('hidden');
+    };
+
+    window.closeClientEditModal = function() {
+      document.getElementById('clientEditModal').classList.add('hidden');
+    };
+
+    window.handleEditClientPhotoUpload = function(input) {
+      if (input.files && input.files[0]) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          document.getElementById('editClientImageUrl').value = e.target.result;
+        };
+        reader.readAsDataURL(input.files[0]);
+      }
+    };
+
+    window.saveClientEdit = function() {
+      const index = document.getElementById('editClientIndex').value;
+      window.siteData.clients[index].name = document.getElementById('editClientName').value.trim();
+      window.siteData.clients[index].title = document.getElementById('editClientTitle').value.trim();
+      window.siteData.clients[index].image = document.getElementById('editClientImageUrl').value.trim();
+      closeClientEditModal();
+      renderAdminClientsList();
+    };
+
+    window.handleLogoUpload = function(input) {
+      if (input.files && input.files[0]) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          document.getElementById('adminLogoUrlInput').value = e.target.result;
+          document.getElementById('adminLogoPreview').innerHTML = `<img src="${e.target.result}" alt="Logo" class="w-full h-full object-cover">`;
+        };
+        reader.readAsDataURL(input.files[0]);
+      }
+    };
+
+    window.resetDefaultLogo = function() {
+      document.getElementById('adminLogoUrlInput').value = "";
+      document.getElementById('adminLogoPreview').innerHTML = `AG`;
+    };
+
+    window.handleHeroPhotoUpload = function(input) {
+      if (input.files && input.files[0]) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          document.getElementById('adminHeroPhotoInput').value = e.target.result;
+          document.getElementById('adminHeroPhotoPreview').src = e.target.result;
+        };
+        reader.readAsDataURL(input.files[0]);
+      }
+    };
+
+    // Admin Auth
+    document.getElementById('adminTriggerBtn').addEventListener('click', () => {
+      document.getElementById('adminAuthModal').classList.remove('hidden');
+      document.getElementById('adminPinInput').focus();
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.ctrlKey && e.shiftKey && (e.key === 'A' || e.key === 'a')) {
+        e.preventDefault();
+        document.getElementById('adminAuthModal').classList.remove('hidden');
+        document.getElementById('adminPinInput').focus();
+      }
+    });
+
+    window.verifyAdminPin = function() {
+      const pin = document.getElementById('adminPinInput').value.trim();
+      if (pin === '7373') {
+        document.getElementById('adminAuthModal').classList.add('hidden');
+        document.getElementById('adminPinInput').value = '';
+        openAdminPanel();
+      } else {
+        const input = document.getElementById('adminPinInput');
+        input.classList.add('border-rose-500');
+        setTimeout(() => input.classList.remove('border-rose-500'), 1500);
+      }
+    };
+
+    window.closeAdminAuthModal = function() {
+      document.getElementById('adminAuthModal').classList.add('hidden');
+      document.getElementById('adminPinInput').value = '';
+    };
+
+    window.openAdminPanel = function() {
+      const d = window.siteData;
+      document.getElementById('adminLogoUrlInput').value = d.logoUrl || "";
+      document.getElementById('adminHeroPhotoInput').value = d.heroPhoto || "ph.png";
+      document.getElementById('adminHeroPhotoPreview').src = d.heroPhoto || "ph.png";
+      document.getElementById('adminHeroNameInput').value = d.heroName;
+      document.getElementById('adminHeroTitleInput').value = d.heroTitle;
+      document.getElementById('adminAboutTitleInput').value = d.aboutTitle;
+      document.getElementById('adminAboutDescInputFull').value = d.aboutDesc;
+      document.getElementById('adminStat1Val').value = d.stat1Val;
+      document.getElementById('adminStat1Label').value = d.stat1Label;
+      document.getElementById('adminStat2Val').value = d.stat2Val;
+      document.getElementById('adminStat2Label').value = d.stat2Label;
+      document.getElementById('adminStat3Val').value = d.stat3Val;
+      document.getElementById('adminStat3Label').value = d.stat3Label;
+      document.getElementById('adminStat4Val').value = d.stat4Val;
+      document.getElementById('adminStat4Label').value = d.stat4Label;
+      document.getElementById('adminWhatsappInput').value = d.whatsapp;
+      document.getElementById('adminEmailInput').value = d.email;
+      document.getElementById('adminInstagramInput').value = d.instagram;
+      document.getElementById('adminFacebookInput').value = d.facebook;
+
+      renderAdminClientsList();
+      renderAdminCoursesEditor();
+      renderAdminReelsEditor();
+      renderAdminProjectsEditor();
+      renderAdminStudentCodesList();
+
+      document.getElementById('adminPanelModal').classList.remove('hidden');
+    };
+
+    window.closeAdminPanel = function() {
+      document.getElementById('adminPanelModal').classList.add('hidden');
+    };
+
+    window.switchAdminTab = function(tabName) {
+      document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+        btn.classList.remove('active', 'bg-brand-primary', 'text-white');
+        btn.classList.add('bg-white/5', 'text-gray-300');
+      });
+      document.querySelectorAll('.admin-tab-pane').forEach(pane => pane.classList.add('hidden'));
+
+      document.getElementById(`tabBtn-${tabName}`).classList.add('active', 'bg-brand-primary', 'text-white');
+      document.getElementById(`tabBtn-${tabName}`).classList.remove('bg-white/5', 'text-gray-300');
+      document.getElementById(`tabContent-${tabName}`).classList.remove('hidden');
+    };
+
+    // Admin Student Codes
+    window.renderAdminStudentCodesList = function() {
+      const container = document.getElementById('adminStudentCodesList');
+      if (!container) return;
+      container.innerHTML = '';
+      const list = window.siteData.accessCodes || [];
+      if (list.length === 0) {
+        container.innerHTML = `<span class="text-[11px] text-gray-500">لا توجد أكواد مضافة بعد.</span>`;
+        return;
+      }
+      list.forEach((item, idx) => {
+        const row = document.createElement('div');
+        row.className = "flex items-center justify-between p-2 rounded-lg bg-black/40 border border-brand-border/40 text-xs";
+        const boundStatus = item.boundDeviceId 
+          ? `<span class="text-[10px] text-emerald-400 font-mono"><i class="fa-solid fa-mobile-screen"></i> مقترن بجهاز</span>`
+          : `<span class="text-[10px] text-amber-400 font-mono">غير مقترن بعد</span>`;
+
+        row.innerHTML = `
+          <div class="flex items-center gap-2">
+            <span class="font-mono font-bold text-white uppercase">${item.code}</span>
+            <span class="text-[10px] text-rose-300 bg-rose-950/50 px-2 py-0.5 rounded">${item.courseId}</span>
+            <span class="text-[11px] text-gray-400">${item.note || ''}</span>
+          </div>
+          <div class="flex items-center gap-3">
+            ${boundStatus}
+            ${item.boundDeviceId ? `<button onclick="resetCodeDevice(${idx})" title="فك اقتران الجهاز" class="text-[10px] text-amber-400 hover:text-amber-300 underline">فك الجهاز</button>` : ''}
+            <button onclick="removeStudentCode(${idx})" class="text-rose-400 hover:text-rose-300"><i class="fa-solid fa-trash"></i></button>
+          </div>
+        `;
+        container.appendChild(row);
+      });
+    };
+
+    window.generateRandomCode = function() {
+      const rand = 'AG' + Math.floor(1000 + Math.random() * 9000);
+      document.getElementById('newStudentCode').value = rand;
+    };
+
+    window.addStudentAccessCode = function() {
+      const code = document.getElementById('newStudentCode').value.trim().toUpperCase();
+      const courseId = document.getElementById('newStudentCourseId').value;
+      const note = document.getElementById('newStudentNote').value.trim();
+
+      if (!code) return;
+      if (!window.siteData.accessCodes) window.siteData.accessCodes = [];
+
+      window.siteData.accessCodes.unshift({
+        code,
+        courseId,
+        note,
+        boundDeviceId: null
+      });
+
+      document.getElementById('newStudentCode').value = '';
+      document.getElementById('newStudentNote').value = '';
+      renderAdminStudentCodesList();
+    };
+
+    window.resetCodeDevice = function(idx) {
+      window.siteData.accessCodes[idx].boundDeviceId = null;
+      renderAdminStudentCodesList();
+    };
+
+    window.removeStudentCode = function(idx) {
+      window.siteData.accessCodes.splice(idx, 1);
+      renderAdminStudentCodesList();
+    };
+
+    // Admin Courses Editor
+    function renderAdminCoursesEditor() {
+      const container = document.getElementById('adminCoursesList');
+      if (!container) return;
+      container.innerHTML = '';
+
+      window.siteData.courses.forEach((c, cIdx) => {
+        const box = document.createElement('div');
+        box.className = "p-5 rounded-2xl bg-white/[0.02] border border-brand-border/60 space-y-4";
+
+        let lessonsHtml = '';
+        if (c.lessons) {
+          c.lessons.forEach((l, lIdx) => {
+            lessonsHtml += `
+              <div class="flex flex-wrap items-center gap-2 p-2.5 rounded-xl bg-black/40 border border-brand-border/40 text-xs">
+                <input type="text" value="${l.title}" onchange="updateLessonTitle(${cIdx}, ${lIdx}, this.value)" placeholder="اسم الدرس..." class="flex-1 min-w-[160px] px-2.5 py-1.5 rounded-lg bg-[#060609] border border-brand-border text-white">
+                <input type="text" value="${l.videoUrl}" onchange="updateLessonUrl(${cIdx}, ${lIdx}, this.value)" placeholder="رابط الفيديو (YouTube/MP4)..." class="flex-1 min-w-[200px] px-2.5 py-1.5 rounded-lg bg-[#060609] border border-brand-border text-white text-right dir-ltr">
+                <select onchange="updateLessonAspect(${cIdx}, ${lIdx}, this.value)" class="px-2 py-1.5 rounded-lg bg-[#060609] border border-brand-border text-white">
+                  <option value="16:9" ${l.aspect === '16:9' ? 'selected' : ''}>16:9 عريض</option>
+                  <option value="9:16" ${l.aspect === '9:16' ? 'selected' : ''}>9:16 طولي ريلز</option>
+                </select>
+                <button onclick="removeLesson(${cIdx}, ${lIdx})" class="p-1.5 text-rose-400 hover:text-rose-300"><i class="fa-solid fa-trash"></i></button>
+              </div>
+            `;
+          });
+        }
+
+        box.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between border-b border-brand-border/40 pb-3 gap-2">
+            <div>
+              <h5 class="text-sm font-bold text-white">${c.title}</h5>
+              <span class="text-xs text-brand-accent">${c.level}</span>
+            </div>
+
+            <div class="flex items-center gap-3 bg-black/40 px-3 py-1.5 rounded-xl border border-brand-border/50">
+              <span class="text-xs ${c.isAvailable ? 'text-emerald-400' : 'text-rose-400'} font-bold">
+                ${c.isAvailable ? 'متاح للمشاهدة' : 'قريباً جداً'}
+              </span>
+              <label class="relative inline-flex items-center cursor-pointer">
+                <input type="checkbox" ${c.isAvailable ? 'checked' : ''} onchange="toggleCourseAvailability(${cIdx}, this.checked)" class="sr-only peer">
+                <div class="w-9 h-5 bg-gray-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-emerald-500"></div>
+              </label>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs text-gray-400 mb-1">وصف الكورس:</label>
+            <input type="text" value="${c.desc}" onchange="window.siteData.courses[${cIdx}].desc = this.value" class="w-full px-3 py-1.5 rounded-xl bg-[#060609] border border-brand-border text-xs text-white">
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <label class="block text-xs text-gray-400">حلقات وسيناريو هذا الكورس:</label>
+              <button onclick="addNewLesson(${cIdx})" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-semibold">+ إضافة حلقة/درس</button>
+            </div>
+            ${lessonsHtml || '<div class="text-xs text-gray-500">لا توجد حلقات بعد، اضغط إضافة حلقة أعلاه</div>'}
+          </div>
+        `;
+        container.appendChild(box);
+      });
+    }
+
+    window.toggleCourseAvailability = function(cIdx, isChecked) {
+      window.siteData.courses[cIdx].isAvailable = isChecked;
+      renderAdminCoursesEditor();
+    };
+
+    window.addNewLesson = function(cIdx) {
+      if (!window.siteData.courses[cIdx].lessons) {
+        window.siteData.courses[cIdx].lessons = [];
+      }
+      const newNum = window.siteData.courses[cIdx].lessons.length + 1;
+      window.siteData.courses[cIdx].lessons.push({
+        id: Date.now(),
+        title: `الدرس ${newNum}: عنوان الدرس الجديد`,
+        videoUrl: "https://youtube.com/shorts/Twm0jiDdD5A",
+        aspect: "9:16"
+      });
+      renderAdminCoursesEditor();
+    };
+
+    window.removeLesson = function(cIdx, lIdx) {
+      window.siteData.courses[cIdx].lessons.splice(lIdx, 1);
+      renderAdminCoursesEditor();
+    };
+
+    window.updateLessonTitle = function(cIdx, lIdx, val) {
+      window.siteData.courses[cIdx].lessons[lIdx].title = val;
+    };
+    window.updateLessonUrl = function(cIdx, lIdx, val) {
+      window.siteData.courses[cIdx].lessons[lIdx].videoUrl = val;
+    };
+    window.updateLessonAspect = function(cIdx, lIdx, val) {
+      window.siteData.courses[cIdx].lessons[lIdx].aspect = val;
+    };
+
+    // Admin Reels Editor
+    function renderAdminReelsEditor() {
+      const container = document.getElementById('adminReelsContainer');
+      if (!container) return;
+      container.innerHTML = '';
+      window.siteData.reels.forEach((r, idx) => {
+        const item = document.createElement('div');
+        item.className = "flex items-center gap-2 p-2 rounded-xl bg-black/40 border border-brand-border/40 text-xs";
+        item.innerHTML = `
+          <input type="text" value="${r.videoUrl}" onchange="window.siteData.reels[${idx}].videoUrl = this.value" placeholder="رابط الفيديو (YouTube Shorts)..." class="flex-1 px-3 py-1.5 rounded-lg bg-[#060609] border border-brand-border text-white text-right dir-ltr">
+          <button onclick="window.siteData.reels.splice(${idx}, 1); renderAdminReelsEditor()" class="p-1.5 text-rose-400 hover:text-rose-300"><i class="fa-solid fa-trash"></i></button>
+        `;
+        container.appendChild(item);
+      });
+    }
+
+    window.addAdminReel = function() {
+      window.siteData.reels.push({
+        id: Date.now(),
+        videoUrl: "https://youtube.com/shorts/Twm0jiDdD5A"
+      });
+      renderAdminReelsEditor();
+    };
+
+    // Admin Projects Editor
+    function renderAdminProjectsEditor() {
+      const container = document.getElementById('adminProjectsContainer');
+      if (!container) return;
+      container.innerHTML = '';
+      window.siteData.projects.forEach((p, idx) => {
+        const item = document.createElement('div');
+        item.className = "p-3 rounded-xl bg-black/40 border border-brand-border/40 text-xs space-y-2";
+        item.innerHTML = `
+          <div class="flex items-center gap-2">
+            <input type="text" value="${p.title}" onchange="window.siteData.projects[${idx}].title = this.value" placeholder="عنوان المشروع..." class="flex-1 px-2.5 py-1.5 rounded-lg bg-[#060609] border border-brand-border text-white">
+            <select onchange="window.siteData.projects[${idx}].category = this.value" class="px-2.5 py-1.5 rounded-lg bg-[#060609] border border-brand-border text-white">
+              <option value="reels_shorts" ${p.category === 'reels_shorts' ? 'selected' : ''}>ريلز وشورتس (9:16)</option>
+              <option value="podcast" ${p.category === 'podcast' ? 'selected' : ''}>بودكاست</option>
+              <option value="landscape" ${p.category === 'landscape' ? 'selected' : ''}>فيديوهات طويلة (16:9)</option>
+              <option value="motion" ${p.category === 'motion' ? 'selected' : ''}>موشن جرافيك</option>
+              <option value="ai" ${p.category === 'ai' ? 'selected' : ''}>ذكاء اصطناعي</option>
+            </select>
+            <select onchange="window.siteData.projects[${idx}].subCategory = this.value" class="px-2.5 py-1.5 rounded-lg bg-[#060609] border border-brand-border text-white">
+              <option value="all" ${p.subCategory === 'all' ? 'selected' : ''}>عام</option>
+              <option value="medical" ${p.subCategory === 'medical' ? 'selected' : ''}>طبي</option>
+              <option value="realestate" ${p.subCategory === 'realestate' ? 'selected' : ''}>عقاري</option>
+              <option value="dawah" ${p.subCategory === 'dawah' ? 'selected' : ''}>دعوي</option>
+              <option value="decor" ${p.subCategory === 'decor' ? 'selected' : ''}>ديكور</option>
+            </select>
+            <button onclick="window.siteData.projects.splice(${idx}, 1); renderAdminProjectsEditor()" class="p-1.5 text-rose-400"><i class="fa-solid fa-trash"></i></button>
+          </div>
+          <div class="flex items-center gap-2">
+            <input type="text" value="${p.thumb || ''}" onchange="window.siteData.projects[${idx}].thumb = this.value" placeholder="رابط صورة الغلاف (اختياري - يولد تلقائياً)..." class="flex-1 px-2.5 py-1.5 rounded-lg bg-[#060609] border border-brand-border text-white dir-ltr">
+            <input type="text" value="${p.videoUrl}" onchange="window.siteData.projects[${idx}].videoUrl = this.value" placeholder="رابط الفيديو (YouTube)..." class="flex-1 px-2.5 py-1.5 rounded-lg bg-[#060609] border border-brand-border text-white dir-ltr">
+          </div>
+        `;
+        container.appendChild(item);
+      });
+    }
+
+    window.addAdminProject = function() {
+      window.siteData.projects.push({
+        id: Date.now(),
+        category: "reels_shorts",
+        subCategory: "medical",
+        title: "مشروع ريلز جديد",
+        badge: "shorts",
+        thumb: "",
+        videoUrl: "https://youtube.com/shorts/Twm0jiDdD5A"
+      });
+      renderAdminProjectsEditor();
+    };
+
+    // Project Form
+    document.getElementById('projectForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('clientName').value.trim();
+      const phone = document.getElementById('clientPhone').value.trim();
+      const email = document.getElementById('clientEmail').value.trim();
+      const service = document.getElementById('clientService').value;
+      const notes = document.getElementById('clientNotes').value.trim();
+
+      const subject = encodeURIComponent(`طلب مشروع جديد من البورتفوليو: ${name}`);
+      const body = encodeURIComponent(
+        `تفاصيل المشروع الجديد:\n\n` +
+        `• الاسم بالكامل: ${name}\n` +
+        `• الهاتف / الواتساب: ${phone}\n` +
+        `• البريد الإلكتروني: ${email || 'غير محدد'}\n` +
+        `• نوع الخدمة: ${service}\n` +
+        `• نبذة وتفاصيل المشروع:\n${notes}\n\n` +
+        `-- تم الإرسال من بورتفوليو عادل جمعة`
+      );
+
+      const mailtoUrl = `mailto:gomaaadel081@gmail.com?subject=${subject}&body=${body}`;
+      window.open(mailtoUrl, '_blank');
+
+      const toast = document.getElementById('formSuccessToast');
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 5000);
+    });
+
+    // Language Toggle
+    let currentLang = 'ar';
+    document.getElementById('langToggleBtn').addEventListener('click', () => {
+      currentLang = currentLang === 'ar' ? 'en' : 'ar';
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+      document.getElementById('langLabel').textContent = currentLang === 'ar' ? 'English' : 'العربية';
+      document.getElementById('navSubtitle').textContent = currentLang === 'ar' ? 'محرر فيديو وموشن جرافيكس وبودكاست' : 'Video Editor & Podcast Specialist';
+    });
+
+    // Single File Export
+    window.exportSingleFileCode = function() {
+      const fullHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([fullHtml], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "index.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    };
+
+    // Particles Canvas
+    const canvas = document.getElementById('bgCanvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    class Particle {
+      constructor() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.size = Math.random() * 1.5 + 0.5;
+        this.speedX = (Math.random() - 0.5) * 0.4;
+        this.speedY = (Math.random() - 0.5) * 0.4;
+        this.opacity = Math.random() * 0.5 + 0.2;
+      }
+      update() {
+        this.x += this.speedX;
+        this.y += this.speedY;
+        if (this.x < 0) this.x = canvas.width;
+        if (this.x > canvas.width) this.x = 0;
+        if (this.y < 0) this.y = canvas.height;
+        if (this.y > canvas.height) this.y = 0;
+      }
+      draw() {
+        ctx.fillStyle = `rgba(244, 63, 94, ${this.opacity})`;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    for (let i = 0; i < 45; i++) {
+      particles.push(new Particle());
+    }
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(p => {
+        p.update();
+        p.draw();
+      });
+      requestAnimationFrame(animateParticles);
+    }
+    animateParticles();
+
+    // Initial Render
+    applySiteDataToUI();
+  </script>
+</body>
+</html>
